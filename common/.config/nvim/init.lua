@@ -7,6 +7,7 @@ require('config.autocmds')
 require('config.pack')
 
 -- [[ Plugins ]]
+require('plugins.copilot')
 require('plugins.colorscheme') -- visual
 require('plugins.telescope')
 require('plugins.treesitter')
