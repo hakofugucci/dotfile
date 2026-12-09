@@ -30,7 +30,7 @@ require('blink.cmp').setup({
   signature = { enabled = true, window = { border = 'rounded' } },
 
   sources = { -- suggestion sources
-    default = { 'conventional_commits', 'lsp', 'path', 'snippets', 'buffer' },
+    default = { 'conventional_commits', 'lsp', 'path', 'snippets', 'buffer', 'copilot' },
     providers = { -- commit-message completion
       conventional_commits = {
         name = 'Conventional commits',
@@ -45,6 +45,12 @@ require('blink.cmp').setup({
             },
           },
         },
+      },
+      copilot = {
+        name = 'copilot',
+        module = 'blink-copilot',
+        score_offset = 100,
+        async = true,
       },
     },
   },
