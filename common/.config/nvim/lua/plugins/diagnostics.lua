@@ -5,6 +5,7 @@ vim.keymap.set(
   vim.diagnostic.setloclist,
   { desc = 'Diagnostics: location list' }
 )
+vim.keymap.set('n', '<leader>xf', vim.diagnostic.open_float, { desc = 'Diagnostic: float' })
 
 vim.diagnostic.config({
   update_in_insert = false,
