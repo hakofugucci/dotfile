@@ -12,5 +12,6 @@
     wl-clipboard
     bitwarden-desktop # password manager
     anki
+    firefox
   ];
 }

@@ -51,8 +51,9 @@
     };
 
     taps = [
-      "asmvik/formulae"
-      "felixkratz/formulae"
+      { name = "asmvik/formulae"; trusted = true; }
+      { name = "felixkratz/formulae"; trusted = true; }
+      { name = "openai/tools"; trusted = true; }
     ];
 
     brews = [
@@ -60,9 +61,9 @@
       { name = "asmvik/formulae/skhd";         trusted = true; }
       { name = "felixkratz/formulae/sketchybar"; trusted = true; }
       { name = "felixkratz/formulae/borders";  trusted = true; }
+      { name = "openai/tools/tart"; trusted = true; }
     ];
     casks = [
-      "adobe-creative-cloud"
       "alfred"
       "anki"
       "appcleaner"
@@ -76,11 +77,10 @@
       "obsidian"
       "sf-symbols"
       "slack"
-      "steam"
-      "wacom-tablet"
       "zoom"
       "zotero"
       "discord"
+      "firefox"
     ];
 
     masApps = {}; 

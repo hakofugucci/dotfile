@@ -57,8 +57,8 @@
     nixfmt
     clang-tools
     gcc
-    firefox
     imagemagick
+    python3
   ];
   programs.direnv = {
     enable = true;

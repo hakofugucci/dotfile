@@ -7,5 +7,6 @@ export PATH="$PATH:$HOME/.docker/bin"
 export HOMEBREW_PREFIX=/opt/homebrew
 export HOMEBREW_CELLAR=/opt/homebrew/Cellar
 export HOMEBREW_REPOSITORY=/opt/homebrew
+export LEDGER_FILE=~/finance/main.journal
 typeset -U path
 path+=(/opt/homebrew/bin /opt/homebrew/sbin)
