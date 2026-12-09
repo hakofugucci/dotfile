@@ -8,4 +8,5 @@ vim.keymap.set('n', 'x', '"_x',                     { desc = 'Edit: delete char 
 vim.keymap.set('n', '<Leader>:', 'q:',              { desc = 'Cmdline: history window' })
 vim.keymap.set('n', 'Q', 'q',                       { desc = 'Macro: toggle' })
 vim.keymap.set('n', 'q', '<Nop>',                   { desc = 'Macro: disabled (use Q)' })
-vim.keymap.set({'n', 't'}, '<C-t>', '<nop>',             { desc = 'Terminal: disabled'})
+vim.keymap.set({'n', 't'}, '<C-t>', '<nop>',        { desc = 'Terminal: disabled'})
+vim.keymap.set('n', '<leader>mm', '<cmd>make<cr>',  { desc = 'Compiler: make'})
