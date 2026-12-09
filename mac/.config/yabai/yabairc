@@ -1,8 +1,5 @@
 #!/usr/bin/env sh
 
-yabai -m signal --add event=dock_did_restart action="sudo /opt/homebrew/bin/yabai --load-sa"
-sudo /opt/homebrew/bin/yabai --load-sa
-
 # レイアウト
 yabai -m config layout bsp
 yabai -m config window_placement second_child
@@ -17,11 +14,17 @@ yabai -m config window_gap 5
 # タイル化しないアプリ
 yabai -m rule --add app="^(System Settings|システム設定)$" manage=off
 yabai -m rule --add app="^(Finder)$" title="^(コピー|情報|Copy|Info).*" manage=off
+yabai -m rule --add app="^VMware Fusion$" manage=off
 
-~/.config/yabai/arrange.sh &
-
-yabai -m signal --add event=display_added   action="$HOME/.config/yabai/arrange.sh"
-yabai -m signal --add event=display_removed action="sketchybar --reload"
+# sketchybar 連携
+yabai -m signal --add event=display_added          action="$HOME/.config/yabai/arrange.sh"
+yabai -m signal --add event=display_removed        action="$HOME/.config/yabai/arrange.sh"
+yabai -m signal --add event=window_created         action="sketchybar --trigger window_change"
+yabai -m signal --add event=window_destroyed       action="sketchybar --trigger window_change"
+yabai -m signal --add event=window_moved           action="sketchybar --trigger window_change"
+yabai -m signal --add event=application_launched   action="sketchybar --trigger window_change"
+yabai -m signal --add event=application_terminated action="sketchybar --trigger window_change"
+yabai -m signal --add event=space_changed          action="sketchybar --trigger window_change"
 
 yabai -m config window_animation_duration 0.35
 yabai -m config window_animation_easing   ease_out_quint
