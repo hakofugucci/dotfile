@@ -29,7 +29,6 @@ end
 set_desc({ 'n', 'x' }, 'ga', 'Align: Start')
 set_desc({ 'n', 'x' }, 'gA', 'Align: Start with preview')
 
-require('mini.pairs').setup()
 if vim.g.have_nerd_font then
   require('mini.icons').setup()
   MiniIcons.mock_nvim_web_devicons()
