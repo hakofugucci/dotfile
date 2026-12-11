@@ -25,13 +25,13 @@
           inherit modules;
         };
     in {
-      # 移行が終わるまで残しておく(終わったら削除してよい)
       homeConfigurations = {
         mac = mkHome "aarch64-darwin" [
           ./home/dotfile.nix
           ./home/packages.nix
           ./home/darwin.nix
           ./home/hledger.nix
+          ./home/emacs.nix
         ];
       };
 
@@ -49,6 +49,7 @@
                 ./home/packages.nix
                 ./home/darwin.nix
                 ./home/hledger.nix
+                ./home/emacs.nix
               ];
             };
           }
@@ -71,6 +72,7 @@
                 ./home/hledger.nix
                 ./home/nixos.nix
                 ./home/rice.nix
+                ./home/emacs.nix
               ];
             };
           }
