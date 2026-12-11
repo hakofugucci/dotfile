@@ -68,6 +68,9 @@
     alsa.enable = true;
     pulse.enable = true;
   };
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true;
+  services.blueman.enable = true;  # GUIが欲しい場合のみ
 
   # --- japanese ---
   i18n.inputMethod = {
