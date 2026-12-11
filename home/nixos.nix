@@ -14,5 +14,6 @@
     anki
     firefox
     age
+    unzip
   ];
 }
