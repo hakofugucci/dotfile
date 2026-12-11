@@ -13,5 +13,6 @@
     bitwarden-desktop # password manager
     anki
     firefox
+    age
   ];
 }
