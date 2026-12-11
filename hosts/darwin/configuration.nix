@@ -81,6 +81,8 @@
       "zotero"
       "discord"
       "firefox"
+      "steam"
+      "wallpapermachine"
     ];
 
     masApps = {}; 
