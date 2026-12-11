@@ -2,7 +2,7 @@
 vim.pack.add({'https://github.com/akinsho/toggleterm.nvim'})
 
 require('toggleterm').setup({
-  open_mapping = [[<C-¥>]],
+  open_mapping = [[<C-\>]],
   direction = 'float',
   float_opts = { border = 'rounded' },
   shade_terminals = false,
