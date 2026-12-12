@@ -8,6 +8,7 @@
       vertico orderless consult marginalia corfu
       doom-themes
       evil-org
+      ligature
       vterm #not using
     ];
   };
