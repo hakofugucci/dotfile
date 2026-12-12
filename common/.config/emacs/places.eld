@@ -1,2 +1,0 @@
-;;; -*- coding: utf-8; mode: lisp-data -*-
-(("/Users/hakof/org/inbox.org" . 164) ("/Users/hakof/.config/emacs/bookmarks.eld" . 251) ("/Users/hakof/dotfile/common/.config/emacs/init.el" . 3258) ("/Users/hakof/org/" (dired-filename . "/Users/hakof")) ("/Users/hakof/sandbox/test.md" . 7))

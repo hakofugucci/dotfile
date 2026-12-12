@@ -12,7 +12,28 @@
 (menu-bar-mode -1)
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
+;; font
 
+(defun my/setup-fonts ()
+  (when (display-graphic-p)
+    (let ((font (seq-find (lambda (f) (find-font (font-spec :family f)))
+                          '("UDEV Gothic NFLG" "UDEV Gothic NF"
+                            "JetBrains Mono" "Menlo"))))
+      (when font
+        (set-face-attribute 'default nil :family font :height 140)
+        (set-face-attribute 'fixed-pitch nil :family font)))))
+
+(my/setup-fonts)
+(add-hook 'server-after-make-frame-hook #'my/setup-fonts)
+
+(use-package ligature
+  :if (locate-library "ligature")
+  :config
+  (ligature-set-ligatures '(prog-mode org-mode text-mode)
+                          '("->" "=>" "<-" "<=" ">=" "==" "!=" "===" "!=="
+                            "&&" "||" "::" ":=" "..." ".." "<<" ">>" "++" "--"
+                            "|>" "<|" "//" "/*" "*/" "<!--" "-->"))
+  (global-ligature-mode t))
 ;;; ---------- 2. ファイルとエンコーディング ----------
 (let ((var (expand-file-name "var/" user-emacs-directory)))
   (make-directory (expand-file-name "backups/" var) t)
