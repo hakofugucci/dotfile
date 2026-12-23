@@ -83,6 +83,7 @@
       "firefox"
       "steam"
       "wallpapermachine"
+      "github"
     ];
 
     masApps = {}; 

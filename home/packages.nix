@@ -59,6 +59,7 @@
     gcc
     imagemagick
     python3
+    git-lfs
   ];
   programs.direnv = {
     enable = true;
