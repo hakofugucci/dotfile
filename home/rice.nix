@@ -39,6 +39,22 @@
         done
       '';
     })
+
+    (pkgs.writeShellApplication {
+      name = "desk-switch";
+      runtimeInputs = [ pkgs.util-linux ];
+      text = ''
+        target="''${1:?usage: desk-switch <minimal-sway|niri|hypr>}"
+        echo "$target" > "''${XDG_RUNTIME_DIR:-/tmp}/desk-next"
+
+        # shellcheck disable=SC2016
+        setsid -f sh -c '
+          case "$RICE_PROFILE" in
+            minimal-sway) swaymsg "[all] kill"; sleep 2; swaymsg exit ;;
+            niri)         niri msg action quit --skip-confirmation ;;
+            hypr)         hyprctl dispatch exit ;;
+          esac
+        '
       '';
     })
   ];
