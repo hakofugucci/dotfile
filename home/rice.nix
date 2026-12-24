@@ -18,6 +18,8 @@
         run() {
           systemd-run --user --scope --quiet --collect --unit=desk-session -- "$@" || true
           systemctl --user stop desk-session.scope 2>/dev/null || true
+          systemctl --user stop graphical-session.target || true
+          systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK || true
           sleep 1
         }
 

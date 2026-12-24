@@ -226,7 +226,6 @@ bindsym $mod+r mode "resize"
 # Read `man 5 sway-bar` for more information about this section.
 exec_always sh -c "pkill waybar; sleep 0.5; waybar -c $rice/waybar/config.jsonc -s $rice/waybar/style.css"
 
-include /etc/sway/config.d/*
 default_border pixel 2
 
 workspace 1 output HDMI-A-1
@@ -239,3 +238,9 @@ workspace 7 output DP-3
 
 exec fcitx5 -d
 exec mako
+include /etc/sway/config.d/*
+exec dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY DISPLAY SWAYSOCK \
+    XDG_CURRENT_DESKTOP \
+    && systemctl --user start rice-session.target
+

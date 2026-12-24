@@ -23,12 +23,15 @@
 
   users.users.hakof = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "input" ];
+    extraGroups = [ "wheel" "networkmanager" "video" "input" "uinput" ];
     shell = pkgs.zsh;
   };
   programs.zsh.enable = true;
   programs.nix-ld.enable = true;
   programs.ssh.startAgent = true;
+  
+  # WARN: autologin
+  services.getty.autologinUser = "hakof";
 
   # --- auto cleanup ---
   nix.gc = {
@@ -49,6 +52,8 @@
   # --- SSH ---
   services.openssh.enable = true;
   services.tailscale.enable = true;
+  services.tailscale.openFirewall = true;
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
   services.openssh.settings = {
     PasswordAuthentication = false;
@@ -105,4 +110,23 @@
 
   environment.systemPackages = with pkgs; [ git neovim  pkgs.sbctl ];
 
-  system.stateVersion = "26.05";}
+  system.stateVersion = "26.05";
+  # --- remote ---
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true;
+    openFirewall = false;
+    package = pkgs.sunshine.override { cudaSupport = true; };
+    settings = {
+      capture = "wlr";
+      csrf_allowed_origins = "https://100.75.176.4:47990";
+    };
+  };
+  systemd.user.targets.rice-session = {
+    description = "rice compositor session";
+    bindsTo = [ "graphical-session.target" ];
+    wants = [ "graphical-session-pre.target" ];
+    after = [ "graphical-session-pre.target" ];
+  };
+}
