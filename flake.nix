@@ -68,7 +68,6 @@
               imports = [
                 ./home/dotfile.nix
                 ./home/packages.nix
-                ./home/linux.nix
                 ./home/hledger.nix
                 ./home/nixos.nix
                 ./home/rice.nix

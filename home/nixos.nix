@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  home.username = "hakof";
+  home.homeDirectory = "/home/hakof";
   services.mako = {
     enable = true;
     settings = {
