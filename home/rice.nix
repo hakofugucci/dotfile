@@ -1,8 +1,7 @@
 { pkgs, config, ... }:
 {
   xdg.configFile."rice".source =
-    config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/dotfile/rice";   # ← 実際のリポジトリの場所に合わせる
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfile/rice";
 
   home.packages = [
     pkgs.gum
