@@ -1,5 +1,12 @@
 { pkgs, ... }:
 {
+  services.mako = {
+    enable = true;
+    settings = {
+      default-timeout = 5000;
+      ignore-timeout = true;
+    };
+  };
   home.packages = with pkgs; [
     brightnessctl
     fuzzel
@@ -15,5 +22,6 @@
     firefox
     age
     unzip
+    adwaita-icon-theme
   ];
 }
