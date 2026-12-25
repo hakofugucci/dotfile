@@ -1,4 +1,3 @@
-# modules/nixos/nix.nix
 {
   nix.settings.experimental-features = [
     "nix-command"
@@ -14,4 +13,5 @@
       extraArgs = "--keep-since 7d --keep 5";
     };
   };
+  nix.settings.auto-optimise-store = true;
 }
