@@ -67,6 +67,17 @@
     hybrid-sleep.enable = false;
   };
 
+  # --- GUI ---
+  programs.dconf.enable = true;
+  xdg.portal = {
+    enable = true;
+    wlr.enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  };
+  qt = {
+    enable = true;
+    style = "adwaita-dark";
+  };
   # --- sway ---
   programs.sway = {
     enable = true;
