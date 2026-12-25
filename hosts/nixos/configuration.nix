@@ -5,14 +5,10 @@
   ...
 }:
 {
-  imports = [ ./hardware-configuration.nix ];
-
-  # --- Nix ---
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
+  imports = [
+    ./hardware-configuration.nix 
+    ../../modules/nixos/nix.nix
   ];
-  nixpkgs.config.allowUnfree = true; # NVIDIA driver
 
   # --- boot ---
   boot.loader.systemd-boot.enable = lib.mkForce false;
@@ -47,14 +43,7 @@
   # WARN: autologin
   services.getty.autologinUser = "hakof";
 
-  # --- nh ---
   nix.settings.auto-optimise-store = true;
-  programs.nh = {
-    enable = true;
-    clean.enable = true;
-    flake = "/hoeme/hakof/dotfile";
-    clean.extraArgs = "--keep-since 7d --keep 5";
-  };
   # --- NVIDIA（RTX 4060）---
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.graphics.enable = true;
