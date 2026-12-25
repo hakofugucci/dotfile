@@ -1,10 +1,18 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 {
   imports = [ ./hardware-configuration.nix ];
 
   # --- Nix ---
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  nixpkgs.config.allowUnfree = true;   # NVIDIA driver
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+  nixpkgs.config.allowUnfree = true; # NVIDIA driver
 
   # --- boot ---
   boot.loader.systemd-boot.enable = lib.mkForce false;
@@ -23,13 +31,19 @@
 
   users.users.hakof = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "input" "uinput" ];
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "video"
+      "input"
+      "uinput"
+    ];
     shell = pkgs.zsh;
   };
   programs.zsh.enable = true;
   programs.nix-ld.enable = true;
   programs.ssh.startAgent = true;
-  
+
   # WARN: autologin
   services.getty.autologinUser = "hakof";
 
@@ -102,7 +116,7 @@
   };
   hardware.bluetooth.enable = true;
   hardware.bluetooth.powerOnBoot = true;
-  services.blueman.enable = true;  # GUIが欲しい場合のみ
+  services.blueman.enable = true; # GUIが欲しい場合のみ
 
   # --- japanese ---
   i18n.inputMethod = {
@@ -110,7 +124,10 @@
     type = "fcitx5";
     fcitx5 = {
       waylandFrontend = true;
-      addons = with pkgs; [ fcitx5-mozc fcitx5-gtk ];
+      addons = with pkgs; [
+        fcitx5-mozc
+        fcitx5-gtk
+      ];
     };
   };
 
@@ -120,7 +137,11 @@
     udev-gothic-nf
   ];
 
-  environment.systemPackages = with pkgs; [ git neovim  pkgs.sbctl ];
+  environment.systemPackages = with pkgs; [
+    git
+    neovim
+    pkgs.sbctl
+  ];
 
   system.stateVersion = "26.05";
   # --- remote ---
@@ -133,6 +154,7 @@
     settings = {
       capture = "wlr";
       csrf_allowed_origins = "https://100.75.176.4:47990";
+      output_name = "HEADLESS-1";
     };
   };
   systemd.user.targets.rice-session = {

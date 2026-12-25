@@ -13,22 +13,28 @@
   };
   nixpkgs.hostPlatform = "aarch64-darwin";
   # INFO: Overwrite your username instead of "hakof"
-  networking.hostName = "hakof";       # HostName
-  networking.localHostName = "hakof";  # LocalHostName (hakof.local)
-  networking.computerName = "hakof";   # visual name
+  networking.hostName = "hakof"; # HostName
+  networking.localHostName = "hakof"; # LocalHostName (hakof.local)
+  networking.computerName = "hakof"; # visual name
 
   system.primaryUser = "hakof";
   system.stateVersion = 6;
 
   users.users.hakof.home = "/Users/hakof";
 
-  environment.systemPath = [ "/opt/homebrew/bin" "/opt/homebrew/sbin" ];
+  environment.systemPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
+  ];
 
   services.tailscale.enable = true;
 
   launchd.user.agents.syncthing = {
     serviceConfig = {
-      ProgramArguments = [ "${pkgs.syncthing}/bin/syncthing" "--no-browser" ];
+      ProgramArguments = [
+        "${pkgs.syncthing}/bin/syncthing"
+        "--no-browser"
+      ];
       KeepAlive = true;
       RunAtLoad = true;
       StandardOutPath = "/tmp/syncthing.log";
@@ -51,17 +57,41 @@
     };
 
     taps = [
-      { name = "asmvik/formulae"; trusted = true; }
-      { name = "felixkratz/formulae"; trusted = true; }
-      { name = "openai/tools"; trusted = true; }
+      {
+        name = "asmvik/formulae";
+        trusted = true;
+      }
+      {
+        name = "felixkratz/formulae";
+        trusted = true;
+      }
+      {
+        name = "openai/tools";
+        trusted = true;
+      }
     ];
 
     brews = [
-      { name = "asmvik/formulae/yabai";        trusted = true; }
-      { name = "asmvik/formulae/skhd";         trusted = true; }
-      { name = "felixkratz/formulae/sketchybar"; trusted = true; }
-      { name = "felixkratz/formulae/borders";  trusted = true; }
-      { name = "openai/tools/tart"; trusted = true; }
+      {
+        name = "asmvik/formulae/yabai";
+        trusted = true;
+      }
+      {
+        name = "asmvik/formulae/skhd";
+        trusted = true;
+      }
+      {
+        name = "felixkratz/formulae/sketchybar";
+        trusted = true;
+      }
+      {
+        name = "felixkratz/formulae/borders";
+        trusted = true;
+      }
+      {
+        name = "openai/tools/tart";
+        trusted = true;
+      }
     ];
     casks = [
       "alfred"
@@ -86,7 +116,6 @@
       "github"
     ];
 
-    masApps = {}; 
+    masApps = { };
   };
 }
-

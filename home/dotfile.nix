@@ -1,34 +1,54 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   dotfilesDir = "${config.home.homeDirectory}/dotfile";
+  platform = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
 
-  # stowパッケージ(common/mac/linux)の「リンク単位」の一覧を返す
-  #   .zshrc などの直下のエントリ  -> そのまま
-  #   .config の直下の各エントリ    -> ".config/nvim" のように1つずつ
-  unitsOf = pkg:
+  unitsOf =
+    pkg:
     let
-      root      = ../${pkg};
+      root = ../${pkg};
       configDir = root + "/.config";
-      excluded  = [ ".config" "_templates" ".DS_Store" ];
-      top       = builtins.attrNames (builtins.readDir root);
-      inConfig  = lib.optionals (builtins.pathExists configDir)
-        (map (n: ".config/${n}") (builtins.attrNames (builtins.readDir configDir)));
+      excluded = [
+        ".config"
+        "_templates"
+        ".DS_Store"
+      ];
+      top = builtins.attrNames (builtins.readDir root);
+      inConfig = lib.optionals (builtins.pathExists configDir) (
+        map (n: ".config/${n}") (builtins.attrNames (builtins.readDir configDir))
+      );
     in
-      (lib.subtractLists excluded top) ++ inConfig;
+    (lib.subtractLists excluded top) ++ inConfig;
 
-  # 各単位を、リポジトリ内の実体へのリンクにする
-  linkPackage = pkg:
-    lib.listToAttrs (map (rel: {
-      name  = rel;
-      value.source = config.lib.file.mkOutOfStoreSymlink
-        "${dotfilesDir}/${pkg}/${rel}";
-    }) (unitsOf pkg));
+  linkPackage =
+    pkg:
+    lib.genAttrs (unitsOf pkg) (rel: {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${pkg}/${rel}";
+    });
+
+  links = linkPackage "common" // linkPackage platform;
 in
 {
-  home.stateVersion = "26.05";
-  programs.home-manager.enable = true;
+  options.my.dotfiles.native = lib.mkOption {
+    type = lib.types.listOf lib.types.str;
+    default = [ ];
+    description = "paths which manage with nix";
+  };
 
-  home.file =
-    linkPackage "common"
-    // linkPackage (if pkgs.stdenv.hostPlatform.isDarwin then "mac" else "linux");
+  config = {
+    home.stateVersion = "26.05";
+    programs.home-manager.enable = true;
+    home.file = removeAttrs links config.my.dotfiles.native;
+
+    # 名前の打ち間違いを検出する
+    assertions = map (rel: {
+      assertion = links ? ${rel};
+      message = "my.dotfiles.native: ${rel} not found";
+    }) config.my.dotfiles.native;
+  };
 }

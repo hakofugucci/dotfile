@@ -16,7 +16,7 @@
     ghostty
     grim
     playerctl
-    pulseaudio      # pactl 用。音声サーバーは pipewire
+    pulseaudio
     slurp
     waybar
     wl-clipboard
@@ -26,5 +26,10 @@
     age
     unzip
     adwaita-icon-theme
+    pavucontrol
+    helvum
+    dconf
+    gnome-themes-extra
+    tokyonight-gtk-theme
   ];
 }
