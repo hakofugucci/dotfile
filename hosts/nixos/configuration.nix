@@ -1,23 +1,15 @@
 {
   config,
   pkgs,
-  lib,
   ...
 }:
 {
   imports = [
     ./hardware-configuration.nix 
     ../../modules/nixos/nix.nix
+    ../../modules/nixos/boot.nix
   ];
 
-  # --- boot ---
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.lanzaboote = {
-    enable = true;
-    pkiBundle = "/var/lib/sbctl";
-    configurationLimit = 10;
-  };
   # --- base ---
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
