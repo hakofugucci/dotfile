@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  programs.nix-index-database.comma.enable = true;
   home.username = "hakof";
   home.homeDirectory = "/home/hakof";
   services.mako = {
