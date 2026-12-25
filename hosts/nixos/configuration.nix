@@ -15,6 +15,7 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   zramSwap.enable = true;
+  services.fstrim.enable = true;
 
   users.users.hakof = {
     isNormalUser = true;
