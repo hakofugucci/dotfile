@@ -7,66 +7,80 @@ in
 {
   my.dotfiles.native = [ ".zshrc" ".zprofile"];
 
-  programs.zsh = {
-    enable = true;
-    dotDir = config.home.homeDirectory;
-    initContent = lib.mkMerge [
-      (builtins.readFile ../common/.zshrc)
-      (lib.mkIf useFsh (lib.mkOrder 1500 ''
-        source ${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
-      ''))
-      (lib.mkOrder 1000 ''
-        source ${pkgs.vimPlugins.tokyonight-nvim}/extras/fzf/tokyonight_night.sh
-'')
-    ];
-
-    profileExtra = builtins.readFile (../. + "/${platform}/.zprofile");
-    shellAliases = {
-      vi = "nvim";
-      vim = "nvim";
-      v = "nvim";
-
-      ls = "eza --icons=auto";
-      la = "eza -a --icons=auto";
-      ll = "eza -l --icons=auto --git";
-
-      lg = "lazygit";
-      g = "git";
-      gs = "git status -sb";
-      gd = "git diff";
-      gl = "git log --oneline --graph --decorate";
-      gsw = "git switch";
-
-      nrs = "nh ${nhOs} switch --ask";
-      nrb = "nh ${nhOs} build";
-      ns = "nh search";
-
-      c23 =
-        if pkgs.stdenv.hostPlatform.isDarwin then
-          let llvm = "/opt/homebrew/opt/llvm"; in
-          "${llvm}/bin/clang++ -std=c++23 -stdlib=libc++ -L${llvm}/lib/c++ -Wl,-rpath,${llvm}/lib/c++ -Wall -Wextra"
-        else
-          "clang++ -std=c++23 -stdlib=libc++ -fuse-ld=lld -Wall -Wextra";
-    };
-    sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-      MACOSX_DEPLOYMENT_TARGET = "27.2";
-    };
-    history = {
-      size = 10000;
-      save = 10000;
-      path = "${config.home.homeDirectory}/.zsh_history";
-      share = true;
-      ignoreDups = true;
-      ignoreSpace = true;
-    };
-    enableCompletion = true;
-    completionInit = builtins.readFile ./compinit.zsh;
-    autosuggestion = {
+  programs = {
+    zsh = {
       enable = true;
-      highlight = "fg=#565f89";
-      strategy = [ "history" "completion" ];
-    };
-    syntaxHighlighting.enable = !useFsh;
+      dotDir = config.home.homeDirectory;
+      initContent = lib.mkMerge [
+        (builtins.readFile ../common/.zshrc)
+        (lib.mkIf useFsh (lib.mkOrder 1500 ''
+          source ${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+        ''))
+        (lib.mkOrder 1000 ''
+          source ${pkgs.vimPlugins.tokyonight-nvim}/extras/fzf/tokyonight_night.sh
+        '')
+      ];
 
+      profileExtra = builtins.readFile (../. + "/${platform}/.zprofile");
+      shellAliases = {
+        vi = "nvim";
+        vim = "nvim";
+        v = "nvim";
+
+        ls = "eza --icons=auto";
+        la = "eza -a --icons=auto";
+        ll = "eza -l --icons=auto --git";
+
+        lg = "lazygit";
+        g = "git";
+        gs = "git status -sb";
+        gd = "git diff";
+        gl = "git log --oneline --graph --decorate";
+        gsw = "git switch";
+
+        nrs = "nh ${nhOs} switch --ask";
+        nrb = "nh ${nhOs} build";
+        ns = "nh search";
+
+        c23 =
+          if pkgs.stdenv.hostPlatform.isDarwin then
+            let llvm = "/opt/homebrew/opt/llvm"; in
+            "${llvm}/bin/clang++ -std=c++23 -stdlib=libc++ -L${llvm}/lib/c++ -Wl,-rpath,${llvm}/lib/c++ -Wall -Wextra"
+          else
+            "clang++ -std=c++23 -stdlib=libc++ -fuse-ld=lld -Wall -Wextra";
+      };
+      sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+        MACOSX_DEPLOYMENT_TARGET = "27.2";
+      };
+      history = {
+        size = 10000;
+        save = 10000;
+        path = "${config.home.homeDirectory}/.zsh_history";
+        share = true;
+        ignoreDups = true;
+        ignoreSpace = true;
+      };
+      enableCompletion = true;
+      completionInit = builtins.readFile ./compinit.zsh;
+      autosuggestion = {
+        enable = true;
+        highlight = "fg=#565f89";
+        strategy = [ "history" "completion" ];
+      };
+      syntaxHighlighting.enable = !useFsh;
+
+    };
+    starship.enable = true;
+    zoxide.enable = true;
+    fzf.enable = true;
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+    };
+    carapace = {
+      enable = true;
+      enableZshIntegration = true;
+    };
   };
+  home.sessionVariables.CARAPACE_BRIDGES = "zsh,fish,bash";
 }

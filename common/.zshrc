@@ -126,18 +126,6 @@ _cache_eval() {                       # 使い方: _cache_eval 名前 コマン�
   source $f
 }
 
-_cache_eval fzf fzf --zsh
-_lap fzf
-_cache_eval zoxide zoxide init zsh
-_lap zoxide
-_cache_eval starship starship init zsh --print-full-init
-_lap starship
-_cache_eval direnv direnv hook zsh
-_lap direnv
-export CARAPACE_BRIDGES='zsh,fish,bash'
-_cache_eval carapace carapace _carapace
-zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
-_lap carapace
 
 
 
