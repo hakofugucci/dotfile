@@ -99,39 +99,7 @@ _lap compinit
 # ---------- エイリアス ----------
 export EDITOR=nvim
 export VISUAL=nvim
-alias vim=nvim
-alias vi=nvim
-alias v=nvim
 
-# 拡張子だけ打つと nvim で開く（suffix alias）
-alias -s {txt,md,json,toml,yaml,yml,lua,c,cpp,h,hpp,cmake,sh,zsh,py,rs,go,js,ts,html,css}=nvim
-alias ls='eza --icons=auto'
-alias la='eza -a --icons=auto'
-alias ll='eza -l --icons=auto --git'
-alias lg=lazygit
-alias g=git
-alias ga='git add'
-alias gaa='git add -A'
-alias gac='git add -A && git commit -m'
-alias gc='git commit -m'
-alias gcn='git commit --allow-empty-message -m ""'
-alias gacn='git add -A && git commit --allow-empty-message -m ""'
-alias gp='git push'
-alias gs='git status -sb'
-alias gd='git diff'
-alias gl='git log --oneline --graph --decorate'
-alias gsu='git stash -u'
-alias gsp='git stash pop'
-alias fuck='f'
-
-# cpp c23 build
-if [[ "$(uname)" == "Darwin" ]]; then
-  export MACOSX_DEPLOYMENT_TARGET=27.2
-  LLVM=/opt/homebrew/opt/llvm
-  alias c23="$LLVM/bin/clang++ -std=c++23 -stdlib=libc++ -L$LLVM/lib/c++ -Wl,-rpath,$LLVM/lib/c++ -Wall -Wextra"
-else
-  alias c23='clang++ -std=c++23 -stdlib=libc++ -fuse-ld=lld -Wall -Wextra'
-fi
 
 # ---------- PATH ----------
 typeset -U path   # 重複を自動で除く
@@ -191,8 +159,6 @@ _cache_eval starship starship init zsh --print-full-init
 _lap starship
 _cache_eval direnv direnv hook zsh
 _lap direnv
-_cache_eval pay-respects pay-respects zsh --alias
-_lap pay-respects
 export CARAPACE_BRIDGES='zsh,fish,bash'
 _cache_eval carapace carapace _carapace
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
