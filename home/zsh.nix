@@ -82,5 +82,10 @@ in
       enableZshIntegration = true;
     };
   };
-  home.sessionVariables.CARAPACE_BRIDGES = "zsh,fish,bash";
+  home.sessionVariables ={
+    CARAPACE_BRIDGES = "zsh,fish,bash";
+    EDITOR = "nvim";
+    VISUAL = "nvim";
+  };
+  home.sessionPath = [ "$HOME/.local/bin" ];
 }

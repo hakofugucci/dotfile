@@ -78,9 +78,6 @@ export EDITOR=nvim
 export VISUAL=nvim
 
 
-# ---------- PATH ----------
-typeset -U path   # 重複を自動で除く
-path=($HOME/.local/bin $path)
 
 # ---------- ツール ----------
 # fzfの配色(tokyonight-night)
