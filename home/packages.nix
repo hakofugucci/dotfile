@@ -56,7 +56,7 @@
     nixd
     nixfmt
     clang-tools
-    gcc
+    gnumake
     imagemagick
     python3
     git-lfs
