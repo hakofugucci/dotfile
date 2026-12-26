@@ -56,8 +56,6 @@ setopt auto_pushd
 setopt HIST_REDUCE_BLANKS
 
 
-export EDITOR=nvim
-export VISUAL=nvim
 # ------------ function ------------
 export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 export DOTFILES="$HOME/dotfile"
