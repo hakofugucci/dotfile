@@ -41,5 +41,13 @@ in
     sessionVariables = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       MACOSX_DEPLOYMENT_TARGET = "27.2";
     };
+    history = {
+      size = 10000;
+      save = 10000;
+      path = "${config.home.homeDirectory}/.zsh_history";
+      share = true;
+      ignoreDups = true;
+      ignoreSpace = true;
+    };
   };
 }
