@@ -4,5 +4,6 @@
     ./packages.nix
     ./hledger.nix
     ./emacs.nix
+    ./git.nix
   ];
 }
