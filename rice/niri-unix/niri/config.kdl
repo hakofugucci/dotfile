@@ -251,7 +251,6 @@ layout {
 spawn-at-startup "sh" "-c" "waybar -c $HOME/.config/rice/$RICE_PROFILE/waybar/config.jsonc -s $HOME/.config/rice/$RICE_PROFILE/waybar/style.css"
 spawn-at-startup "fcitx5" "-d"
 spawn-at-startup "swaybg" "-i" "/home/hakof/Pictures/wallpapers/wallpaper.jpg" "-m" "fill"
-spawn-at-startup "sunshine"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

@@ -269,7 +269,6 @@ layout {
 
 spawn-at-startup "dms" "run"     // 起動コマンドは要確認
 spawn-at-startup "fcitx5" "-d"
-spawn-at-startup "sunshine"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

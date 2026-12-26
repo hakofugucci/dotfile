@@ -6,7 +6,6 @@
   imports = [
     ./hardware-configuration.nix 
     ./nvidia.nix
-    ./sunshine.nix
     ./login.nix
     ../../modules/nixos/default.nix
     ];
