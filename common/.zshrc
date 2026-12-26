@@ -79,6 +79,7 @@ function newcpp() {
     [[ -d $tpl ]]  || { echo "template not found: $tpl"; return 1 }
     [[ -e $dest ]] && { echo "already exists: $dest"; return 1 }
 
+    mkdir -p "${dest:h}"
     cp -R "$tpl" "$dest" || return 1
     direnv allow "$dest" >/dev/null
     builtin cd -- "$dest" || return 1
