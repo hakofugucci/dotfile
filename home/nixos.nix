@@ -32,6 +32,7 @@
     adwaita-icon-theme
     pavucontrol
     helvum
+    alsa-utils
     dconf
     gnome-themes-extra
     tokyonight-gtk-theme
