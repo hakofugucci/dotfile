@@ -203,9 +203,8 @@ function intro() {
         *)        echo "使い方: intro [banner|quick|matrix|aquarium|genact|train|random|list]" ;;
     esac
 }
-# ---------- 起動時の演出 ----------
-# 対話シェルの最上位、かつnvim内のターミナルではないときだけ流す
-if [[ -o interactive && -z $NVIM && -z $TMUX && $SHLVL -le 1 ]]; then
+# intro
+if [[ -o interactive && -z $NVIM && -z $TMUX ]]; then
     fastfetch
 fi
 
