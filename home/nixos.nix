@@ -1,5 +1,9 @@
 { pkgs, ... }:
 {
+  imports = [
+    ./default.nix
+    ./rice.nix
+  ];
   programs.nix-index-database.comma.enable = true;
   home.username = "hakof";
   home.homeDirectory = "/home/hakof";

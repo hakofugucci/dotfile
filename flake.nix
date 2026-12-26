@@ -38,17 +38,10 @@
       ...
     }@inputs:
     let
-      commonHome = [
-        ./home/dotfile.nix
-        ./home/packages.nix
-        ./home/hledger.nix
-        ./home/emacs.nix
-      ];
-      darwinHome = commonHome ++ [ ./home/darwin.nix ];
-      nixosHome = commonHome ++ [
-        inputs.nix-index-database.homeModules.nix-index
-        ./home/nixos.nix
-        ./home/rice.nix
+      darwinHome = [ ./home/darwin.nix ];
+      nixosHome = [
+      inputs.nix-index-database.homeModules.nix-index
+      ./home/nixos.nix
       ];
     in
     {
