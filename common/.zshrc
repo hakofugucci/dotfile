@@ -14,6 +14,7 @@ typeset -g -A key
 autoload -U history-search-end
 zle -N history-beginning-search-backward-end history-search-end
 zle -N history-beginning-search-forward-end history-search-end
+zle_highlight+=(paste:underline)
 
 
 
@@ -71,24 +72,6 @@ setopt HIST_REDUCE_BLANKS
 
 _lap history
 
-# ---------- 補完 ----------
-fpath=(~/.nix-profile/share/zsh/site-functions $fpath)
-
-autoload -Uz compinit
-() {
-  setopt local_options extended_glob
-  local dump=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump
-  mkdir -p ${dump:h}
-  if [[ ! -f $dump || -n $dump(#qN.mh+24) ]]; then
-    compinit -d $dump
-  else
-    compinit -C -d $dump
-  fi
-}
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-zstyle ':completion:*' menu select
-
-_lap compinit
 
 # ---------- エイリアス ----------
 export EDITOR=nvim
@@ -126,8 +109,6 @@ export FZF_DEFAULT_OPTS="
   --color=spinner:#ff007c
 "
 
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#565f89'
-ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 _cache_eval() {                       # 使い方: _cache_eval 名前 コマンド 引数...
   local name=$1; shift
@@ -158,8 +139,6 @@ _cache_eval carapace carapace _carapace
 zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
 _lap carapace
 
-source ~/.nix-profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-_lap autosuggestions
 
 
 # ------------ 関数 ------------
@@ -239,35 +218,6 @@ function intro() {
         *)        echo "使い方: intro [banner|quick|matrix|aquarium|genact|train|random|list]" ;;
     esac
 }
-# ---------- 必ず最後 ----------
-source ~/.nix-profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-_lap syntax-highlighting
-
-
-# fishの標準配色に合わせる(色番号は ANSI: 1=red 2=green 3=yellow 6=cyan 9=brred 14=brcyan)
-ZSH_HIGHLIGHT_STYLES[command]='fg=default'
-ZSH_HIGHLIGHT_STYLES[builtin]='fg=default'
-ZSH_HIGHLIGHT_STYLES[alias]='fg=default'
-ZSH_HIGHLIGHT_STYLES[function]='fg=default'
-ZSH_HIGHLIGHT_STYLES[precommand]='fg=default'
-ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=default'
-ZSH_HIGHLIGHT_STYLES[default]='fg=6'                       # 引数 (fish_color_param)
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=6'
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=6'
-ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=3'        # 引用符 (fish_color_quote)
-ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=3'
-ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=3'
-ZSH_HIGHLIGHT_STYLES[comment]='fg=1'
-ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=2'              # ; && | (fish_color_end)
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=9'                 # エラー (fish_color_error)
-ZSH_HIGHLIGHT_STYLES[redirection]='fg=6,bold'
-ZSH_HIGHLIGHT_STYLES[globbing]='fg=14'                     # * ? など (fish_color_operator)
-ZSH_HIGHLIGHT_STYLES[history-expansion]='fg=14'
-ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]='fg=14'  # 文字列内のエスケープ (fish_color_escape)
-ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]='fg=14'
-ZSH_HIGHLIGHT_STYLES[path]='underline'                     # 存在するパス (fish_color_valid_path)
-
 # ---------- 起動時の演出 ----------
 # 対話シェルの最上位、かつnvim内のターミナルではないときだけ流す
 if [[ -o interactive && -z $NVIM && -z $TMUX && $SHLVL -le 1 ]]; then

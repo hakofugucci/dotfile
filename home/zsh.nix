@@ -2,6 +2,7 @@
 let
   platform = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
   nhOs = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "os";
+  useFsh = true;
 in
 {
   my.dotfiles.native = [ ".zshrc" ".zprofile"];
@@ -9,7 +10,16 @@ in
   programs.zsh = {
     enable = true;
     dotDir = config.home.homeDirectory;
-    initContent = builtins.readFile ../common/.zshrc;
+    initContent = lib.mkMerge [
+      (builtins.readFile ../common/.zshrc)
+      (lib.mkIf useFsh (lib.mkOrder 1500 ''
+        source ${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+      ''))
+      (lib.mkOrder 1000 ''
+        source ${pkgs.vimPlugins.tokyonight-nvim}/extras/fzf/tokyonight_night.sh
+'')
+    ];
+
     profileExtra = builtins.readFile (../. + "/${platform}/.zprofile");
     shellAliases = {
       vi = "nvim";
@@ -49,5 +59,14 @@ in
       ignoreDups = true;
       ignoreSpace = true;
     };
+    enableCompletion = true;
+    completionInit = builtins.readFile ./compinit.zsh;
+    autosuggestion = {
+      enable = true;
+      highlight = "fg=#565f89";
+      strategy = [ "history" "completion" ];
+    };
+    syntaxHighlighting.enable = !useFsh;
+
   };
 }
