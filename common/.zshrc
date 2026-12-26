@@ -1,9 +1,8 @@
 # Created by newuser for 5.9.2
-# ---------- キーバインド ---------- 
+# ---------- keybinds ---------- 
 zmodload zsh/terminfo
 bindkey -e
 typeset -g -A key
-# history-searchを行末から開始
 autoload -U history-search-end
 zle -N history-beginning-search-backward-end history-search-end
 zle -N history-beginning-search-forward-end history-search-end
@@ -34,8 +33,7 @@ key[Shift-Tab]="${terminfo[kcbt]}"
 [[ -n "${key[Right]}" ]]     && bindkey -- "${key[Right]}"     forward-char
 [[ -n "${key[Shift-Tab]}" ]] && bindkey -- "${key[Shift-Tab]}" reverse-menu-complete
 [[ -n "${key[Up]}" ]]        && bindkey -- "${key[Up]}"        history-beginning-search-backward-end
-[[ -n "${key[Down]}" ]]      && bindkey -- "${key[Down]}"      history-beginning-search-forward-end
-# 単語移動
+[[ -n "${key[Down]}" ]]      && bindkey -- "${key[Down]}"      history-beginning-search-forward-end # 単語移動
 bindkey '^[[1;5C' forward-word   # Ctrl+→ (Linux)
 bindkey '^[[1;5D' backward-word  # Ctrl+←
 bindkey '^[[1;3C' forward-word   # Option/Alt+→ (Mac)
@@ -51,77 +49,20 @@ if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
     add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
 fi
 
-
-# ---------- オプション ----------
-setopt AUTO_CD              # ディレクトリ名だけでcd
-setopt INTERACTIVE_COMMENTS # 対話シェルで # コメントを許可
+# ---------- opt ----------
+setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
 setopt auto_pushd
-
-# ---------- 履歴 ----------
-
-
 setopt HIST_REDUCE_BLANKS
 
 
-
-# ---------- エイリアス ----------
 export EDITOR=nvim
 export VISUAL=nvim
-
-
-
-# ---------- ツール ----------
-# fzfの配色(tokyonight-night)
-export FZF_DEFAULT_OPTS="
-  --height=40%
-  --highlight-line
-  --info=inline-right
-  --ansi
-  --layout=reverse
-  --border=none
-  --color=bg+:#283457
-  --color=bg:#16161e
-  --color=border:#27a1b9
-  --color=fg:#c0caf5
-  --color=gutter:#16161e
-  --color=header:#ff9e64
-  --color=hl+:#2ac3de
-  --color=hl:#2ac3de
-  --color=info:#545c7e
-  --color=marker:#ff007c
-  --color=pointer:#ff007c
-  --color=prompt:#2ac3de
-  --color=query:#c0caf5:regular
-  --color=scrollbar:#27a1b9
-  --color=separator:#ff9e64
-  --color=spinner:#ff007c
-"
-
-
-_cache_eval() {                       # 使い方: _cache_eval 名前 コマンド 引数...
-  local name=$1; shift
-  local real=${${commands[$1]}:A}     # コマンドの実体パス（シンボリックリンクを解決）
-  [[ -n $real ]] || return 0          # コマンドが無ければ何もしない
-  local key="# $real $*"
-  local f=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/$name.zsh first=
-  [[ -r $f ]] && IFS= read -r first < $f
-  if [[ $first != $key ]]; then       # 初回か、パス・引数が変わったときだけ再生成
-    local out
-    out=$("$@") || return 0           # 失敗したらキャッシュしない
-    mkdir -p ${f:h}
-    print -r -- "$key"$'\n'"$out" >| $f
-  fi
-  source $f
-}
-
-
-
-
-# ------------ 関数 ------------
+# ------------ function ------------
 export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 export DOTFILES="$HOME/dotfile"
 
-# newcpp <名前>: テンプレートからC++プロジェクトを作ってビルドする
+# newcpp <name>
 function newcpp() {
     if (( $# != 1 )); then
         echo "usage: newcpp NAME"
@@ -144,7 +85,6 @@ function newcpp() {
     direnv allow "$dest" >/dev/null
     builtin cd -- "$dest" || return 1
 
-    # @NAME@ を置換(sedを使わないのでMacとArchで差が出ない)
     local content="$(<CMakeLists.txt)"
     print -r -- "${content//@NAME@/$proj}" > CMakeLists.txt || return 1
 
@@ -153,13 +93,12 @@ function newcpp() {
     nix flake lock || return 1
     git add flake.lock
     git commit -qm "initial commit"
-    # flakeの開発環境の中でビルドする(direnvに依存しない)
     nix develop -c cmake --preset debug \
         && nix develop -c cmake --build --preset debug \
         && echo "ok: ./build/debug/$proj"
 }
 
-# yazi: 終了時にyaziで開いていたディレクトリへcdする
+# custom yazi
 function y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
     command yazi "$@" --cwd-file="$tmp"
@@ -168,7 +107,7 @@ function y() {
     rm -f -- "$tmp"
 }
 
-# intro: ターミナルのオープニング演出
+# intro: hobby
 function intro() {
     local name="${1:-banner}"
     local effects=(decrypt beams slide wipe rain)
