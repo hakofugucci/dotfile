@@ -1,11 +1,4 @@
 # Created by newuser for 5.9.2
-if [[ -n $ZSH_PROF ]]; then
-  zmodload zsh/zprof zsh/datetime
-  _t0=$EPOCHREALTIME
-  _lap() { printf '%7.1f ms  %s\n' $(( (EPOCHREALTIME - _t0) * 1000 )) "$1" >&2; _t0=$EPOCHREALTIME }
-else
-  _lap() { :; }
-fi
 # ---------- キーバインド ---------- 
 zmodload zsh/terminfo
 bindkey -e
@@ -58,7 +51,6 @@ if (( ${+terminfo[smkx]} && ${+terminfo[rmkx]} )); then
     add-zle-hook-widget -Uz zle-line-finish zle_application_mode_stop
 fi
 
-_lap keybinds
 
 # ---------- オプション ----------
 setopt AUTO_CD              # ディレクトリ名だけでcd
@@ -70,7 +62,6 @@ setopt auto_pushd
 
 setopt HIST_REDUCE_BLANKS
 
-_lap history
 
 
 # ---------- エイリアス ----------
