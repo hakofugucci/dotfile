@@ -4,7 +4,6 @@
     asciiquarium
     bat
     btop
-    carapace
     ccache
     cmake
     cmatrix

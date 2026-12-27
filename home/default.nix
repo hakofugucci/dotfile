@@ -5,5 +5,7 @@
     ./hledger.nix
     ./emacs.nix
     ./git.nix
+    ./zsh.nix
+    ./cli.nix
   ];
 }
