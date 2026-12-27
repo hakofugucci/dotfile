@@ -13,5 +13,6 @@
     rustfmt
     tree-sitter
     imagemagick
+    clang
   ];
 }
