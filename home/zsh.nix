@@ -31,6 +31,9 @@ in
         la = "eza -a --icons=auto";
         ll = "eza -l --icons=auto --git";
 
+        tree = "eza --tree --icons";
+        cat = "bat --paging=never";
+
         lg = "lazygit";
         g = "git";
         gs = "git status -sb";
