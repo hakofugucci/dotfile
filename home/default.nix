@@ -8,5 +8,6 @@
     ./zsh.nix
     ./cli.nix
     ./nvim.nix
+    ./ghostty.nix
   ];
 }

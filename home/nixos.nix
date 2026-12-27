@@ -17,7 +17,6 @@
   home.packages = with pkgs; [
     brightnessctl
     fuzzel
-    ghostty
     grim
     playerctl
     pulseaudio
