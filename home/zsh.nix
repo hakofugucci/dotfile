@@ -5,14 +5,15 @@ let
   useFsh = false;
 in
 {
-  my.dotfiles.native = [ ".zshrc" ".zprofile"];
+  my.dotfiles.native = [ ".zprofile" ];
 
   programs = {
     zsh = {
       enable = true;
       dotDir = config.home.homeDirectory;
       initContent = lib.mkMerge [
-        (builtins.readFile ../common/.zshrc)
+        (builtins.readFile ./zshconfig/function.zsh)
+        (builtins.readFile ./zshconfig/keybinds.zsh)
         (lib.mkIf useFsh (lib.mkOrder 1500 ''
           source ${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
         ''))
