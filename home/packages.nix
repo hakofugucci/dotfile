@@ -22,7 +22,6 @@
     lazygit
     lldb
     lolcat
-    lua-language-server
     mise
     neovim
     ninja
@@ -31,7 +30,6 @@
     prettier
     ripgrep
     rsync
-    ruff
     rustup
     sl
     starship
@@ -44,24 +42,15 @@
     yazi
     zoxide
     nodejs
-    emmet-language-server
-    vscode-langservers-extracted
     terminaltexteffects
     nerd-fonts.jetbrains-mono
     udev-gothic-nf
     zsh-completions
     zsh-autosuggestions
     zsh-syntax-highlighting
-    nixd
-    nixfmt
-    clang-tools
     gnumake
     imagemagick
     python3
     git-lfs
   ];
-  programs.direnv = {
-    enable = true;
-    nix-direnv.enable = true;
-  };
 }
