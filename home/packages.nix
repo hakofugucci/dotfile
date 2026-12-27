@@ -27,14 +27,11 @@
     ninja
     pay-respects
     poppler
-    prettier
     ripgrep
     rsync
-    rustup
     sl
     starship
     stow
-    stylua
     tmux
     tree-sitter
     uv

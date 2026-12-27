@@ -8,5 +8,8 @@
     emmet-language-server
     rust-analyzer
     ruff
+    stylua
+    prettier
+    rustfmt
   ];
 }
