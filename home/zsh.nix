@@ -84,18 +84,6 @@ in
         strategy = [ "history" "completion" ];
       };
       syntaxHighlighting.enable = !useFsh;
-
-    };
-    starship.enable = true;
-    zoxide.enable = true;
-    fzf.enable = true;
-    direnv = {
-      enable = true;
-      nix-direnv.enable = true;
-    };
-    carapace = {
-      enable = true;
-      enableZshIntegration = true;
     };
   };
   home.sessionVariables ={
