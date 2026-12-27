@@ -32,25 +32,31 @@ vim.lsp.config('clangd', {
 })
 
 -- nixd config
-local flake = '(builtins.getFlake (builtins.getenv "HOME" + "/dotfile"))' -- assumes the flake lives at $HOME/dotfile
+local flake = '(builtins.getFlake (builtins.getEnv "HOME" + "/dotfile"))' -- assumes the flake lives at $HOME/dotfile
 vim.lsp.config('nixd', {
   settings = {
     nixd = {
       formatting = { command = { 'nixfmt' } },
       options = vim.fn.has('mac') == 1 and {
         home_manager = { expr = flake .. '.homeConfigurations.mac.options' },
-      } or { nixos = { expr = flake .. '.nixosConfigurations.nixos.options' } },
+      } or {
+        nixos = { expr = flake .. '.nixosConfigurations.nixos.options' },
+        home_manager = {
+          expr = flake
+            .. '.nixosConfigurations.nixos.options.home-manager.users.type.getSubOptions []',
+        },
+      },
     },
   },
 })
 
 -- hledger config
-vim.lsp.config("hledger_lsp", {
-  cmd = { "hledger-lsp" },
-  filetypes = { "hledger" },
-  root_markers = { ".git" },
+vim.lsp.config('hledger_lsp', {
+  cmd = { 'hledger-lsp' },
+  filetypes = { 'hledger' },
+  root_markers = { '.git' },
 })
-vim.lsp.enable("hledger_lsp")
+vim.lsp.enable('hledger_lsp')
 
 -- enable only servers whose binary is on PATH
 local servers = {
