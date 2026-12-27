@@ -9,5 +9,6 @@
     ./cli.nix
     ./nvim.nix
     ./ghostty.nix
+    ./theme.nix
   ];
 }
