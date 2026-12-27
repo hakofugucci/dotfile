@@ -78,5 +78,4 @@ in
     };
     starship.enable = true;
   };
-  home.sessionVariables.LG_CONFIG_FILE = "${pkgs.vimPlugins.tokyonight-nvim}/extras/lazygit/tokyonight_night.yml";
 }
