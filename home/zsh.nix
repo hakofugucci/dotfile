@@ -60,9 +60,13 @@ in
         save = 10000;
         path = "${config.home.homeDirectory}/.zsh_history";
         share = true;
-        ignoreDups = true;
+        ignoreAllDups = true;
         ignoreSpace = true;
+        extended = true;
       };
+      autocd = true;
+      defaultKeymap = "emacs";
+
       enableCompletion = true;
       completionInit = ''
         autoload -Uz compinit
@@ -84,12 +88,21 @@ in
         strategy = [ "history" "completion" ];
       };
       syntaxHighlighting.enable = !useFsh;
+      setOptions = [
+        "AUTO_PUSHD"
+        "PUSHD_IGNORE_DUPS"
+        "INTERACTIVE_COMMENTS"
+        "NO_BEEP"
+        "HIST_REDUCE_BLANKS"
+      ];
     };
   };
   home.sessionVariables ={
     CARAPACE_BRIDGES = "zsh,fish,bash";
     EDITOR = "nvim";
     VISUAL = "nvim";
+    DOTFILES = "${config.home.homeDirectory}/dotfile";
+    LG_CONFIG_FILE = "${config.home.homeDirectory}/.config/lazygit/config.yml";
   };
   home.sessionPath = [ "$HOME/.local/bin" ];
 }
