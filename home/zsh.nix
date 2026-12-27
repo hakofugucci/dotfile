@@ -2,7 +2,7 @@
 let
   platform = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
   nhOs = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "os";
-  useFsh = true;
+  useFsh = false;
 in
 {
   my.dotfiles.native = [ ".zshrc" ".zprofile"];
