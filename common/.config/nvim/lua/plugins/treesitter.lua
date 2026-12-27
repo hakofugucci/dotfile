@@ -24,6 +24,9 @@ local parsers = {
   'ini',
   'gitignore',
   'json',
+  'nix',
+  'toml',
+  'yaml',
 }
 require('nvim-treesitter').install(parsers)
 

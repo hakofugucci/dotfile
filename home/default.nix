@@ -7,5 +7,6 @@
     ./git.nix
     ./zsh.nix
     ./cli.nix
+    ./nvim.nix
   ];
 }
