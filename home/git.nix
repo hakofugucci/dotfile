@@ -1,6 +1,4 @@
 {
-  my.dotfiles.native = [ ".config/git" ];
-
   programs.git = {
     enable = true;
     lfs.enable = true;
@@ -19,13 +17,9 @@
       branch.sort = "-committerdate";
       init.defaultBranch = "main";
       commit = {
-        template = "~/.config/git/commit-template";
         verbose = true;
       };
       "branch \"main\"".mergeOptions = "--no-ff";
     };
   };
-
-  xdg.configFile."git/commit-template".source =
-    ../common/.config/git/commit-template;
 }

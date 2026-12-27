@@ -103,7 +103,6 @@ in
     EDITOR = "nvim";
     VISUAL = "nvim";
     DOTFILES = "${config.home.homeDirectory}/dotfile";
-    LG_CONFIG_FILE = "${config.home.homeDirectory}/.config/lazygit/config.yml";
   };
   home.sessionPath = [ "$HOME/.local/bin" ];
 }

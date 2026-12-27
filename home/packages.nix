@@ -2,8 +2,6 @@
 {
   home.packages = with pkgs; [
     asciiquarium
-    bat
-    btop
     ccache
     cmake
     cmatrix
@@ -12,38 +10,24 @@
     dust
     eza
     fastfetch
-    fd
     figlet
-    fzf
     genact
     gh
     git
-    jq
-    lazygit
     lldb
     lolcat
-    mise
     neovim
     ninja
-    pay-respects
-    poppler
-    ripgrep
     rsync
     sl
-    starship
     stow
     tmux
     uv
     wget
-    yazi
-    zoxide
     nodejs
     terminaltexteffects
     nerd-fonts.jetbrains-mono
     udev-gothic-nf
-    zsh-completions
-    zsh-autosuggestions
-    zsh-syntax-highlighting
     gnumake
     python3
     git-lfs

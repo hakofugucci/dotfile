@@ -1,7 +1,4 @@
 # Created by newuser for 5.9.2
-export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
-export DOTFILES="$HOME/dotfile"
-
 # newcpp <name>
 function newcpp() {
     if (( $# != 1 )); then
