@@ -12,5 +12,6 @@
     prettier
     rustfmt
     tree-sitter
+    imagemagick
   ];
 }

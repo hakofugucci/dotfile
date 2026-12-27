@@ -45,7 +45,6 @@
     zsh-autosuggestions
     zsh-syntax-highlighting
     gnumake
-    imagemagick
     python3
     git-lfs
   ];
