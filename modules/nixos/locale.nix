@@ -15,6 +15,15 @@
     };
   };
 
+  services.xserver.xkb.layout = "us";
+  services.keyd = {
+    enable = true;
+    keyboards.capsgone.ids = [ "*" ];
+    keyboards.capsgone.settings.main.capslock = "layer(control)";
+  };
+
+  console.useXkbConfig = true;
+
   fonts.packages = with pkgs; [
     noto-fonts-cjk-sans
     nerd-fonts.jetbrains-mono
