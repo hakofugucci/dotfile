@@ -33,7 +33,6 @@
     starship
     stow
     tmux
-    tree-sitter
     uv
     wget
     yazi

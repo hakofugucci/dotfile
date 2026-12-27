@@ -11,5 +11,6 @@
     stylua
     prettier
     rustfmt
+    tree-sitter
   ];
 }
