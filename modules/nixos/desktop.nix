@@ -21,6 +21,12 @@
   programs.niri.enable = true;
   programs.hyprland.enable = true;
 
+  programs.dux-shell = {
+    enable = true;
+    systemd.enable = false;
+  };
+  services.power-profiles-daemon.enable = true;
+
   security.polkit.enable = true;
   services.gnome.gnome-keyring.enable = true;
   services.gnome.gcr-ssh-agent.enable = false;

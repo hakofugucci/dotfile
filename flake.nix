@@ -17,11 +17,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,7 +29,6 @@
       home-manager,
       nix-darwin,
       lanzaboote,
-      dms,
       ...
     }@inputs:
     let
@@ -67,7 +61,6 @@
         modules = [
           lanzaboote.nixosModules.lanzaboote
           ./hosts/nixos/configuration.nix
-          ./hosts/nixos/dms.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.extraSpecialArgs = { inherit inputs; };
