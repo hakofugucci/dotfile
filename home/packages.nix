@@ -26,8 +26,6 @@
     wget
     nodejs
     terminaltexteffects
-    nerd-fonts.jetbrains-mono
-    udev-gothic-nf
     gnumake
     python3
     git-lfs

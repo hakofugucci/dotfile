@@ -3,6 +3,7 @@
   imports = [
     ./default.nix
     ./rice.nix
+    ./fonts.nix
   ];
   programs.nix-index-database.comma.enable = true;
   home.username = "hakof";
