@@ -59,7 +59,7 @@ function intro() {
         train)    sl ;;
         random)   intro ${picks[RANDOM % ${#picks} + 1]} ;;
         list)     echo "banner  quick  matrix  aquarium  genact  train   random" ;;
-        *)        echo "使い方: intro [banner|quick|matrix|aquarium|genact|train|random|list]" ;;
+        *)        echo "usage: intro [banner|quick|matrix|aquarium|genact|train|random|list]" ;;
     esac
 }
 

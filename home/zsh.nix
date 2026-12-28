@@ -1,12 +1,10 @@
 { config, pkgs, lib, ... }:
 let
-  platform = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
+  platform = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "nixos";
   nhOs = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "os";
   useFsh = false;
 in
 {
-  my.dotfiles.native = [ ".zprofile" ];
-
   programs = {
     zsh = {
       enable = true;
@@ -22,7 +20,7 @@ in
         '')
       ];
 
-      profileExtra = builtins.readFile (../. + "/${platform}/.zprofile");
+      profileExtra = builtins.readFile ./zshconfig/${platform}.zsh;
       shellAliases = {
         vi = "nvim";
         vim = "nvim";
