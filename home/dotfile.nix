@@ -43,6 +43,7 @@ let
   links =
     linkPackage "common"
     // linkPackage platform
+    // linkConfig "common"
     // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (linkConfig "nixos");
 in
 {

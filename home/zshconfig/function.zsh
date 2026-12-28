@@ -12,7 +12,7 @@ function newcpp() {
         return 1
     fi
 
-    local tpl="$DOTFILES/common/_templates/cpp"
+    local tpl="$DOTFILES/templates/cpp"
     local dest="$HOME/dev/cpp/$proj"
 
     [[ -d $tpl ]]  || { echo "template not found: $tpl"; return 1 }
