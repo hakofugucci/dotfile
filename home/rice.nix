@@ -23,7 +23,7 @@
           systemd-run --user --scope --quiet --collect --unit=desk-session -- "$@" || true
           systemctl --user stop desk-session.scope 2>/dev/null || true
           systemctl --user stop graphical-session.target || true
-          systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK NIRI_COCKET XDG_CURRENT_DESKTOP || true
+          systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK NIRI_SOCKET XDG_CURRENT_DESKTOP || true
           sleep 1
         }
 
@@ -31,6 +31,13 @@
           rm -f "$next"
           export RICE_PROFILE="$profile"
           cfg="$HOME/.config/rice/$profile"
+
+          case "$profile" in
+            minimal-sway) theme=catppuccin ;;
+            *)            theme=tokyonight ;;
+          esac
+          mkdir -p "$HOME/.local/state"
+          ln -sfn "$HOME/dotfile/theme/$theme" "$HOME/.local/state/theme"
 
           case "$profile" in
             minimal-sway) run sway -c "$cfg/sway/config" || true ;;
