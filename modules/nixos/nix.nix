@@ -14,4 +14,5 @@
     };
   };
   nix.settings.auto-optimise-store = true;
+  zramSwap.enable = true;
 }
