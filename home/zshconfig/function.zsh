@@ -36,33 +36,6 @@ function newcpp() {
         && echo "ok: ./build/debug/$proj"
 }
 
-# intro: hobby
-function intro() {
-    local name="${1:-banner}"
-    local effects=(decrypt beams slide wipe rain)
-    local picks=(matrix pipes bonsai aquarium lava genact train fortune)
-
-    case $name in
-        banner)
-            clear
-            figlet "$(whoami)" | lolcat
-            echo
-            fastfetch --pipe false | tte ${effects[RANDOM % ${#effects} + 1]}
-            ;;
-        quick)
-            figlet "$(whoami)" | lolcat
-            fastfetch
-            ;;
-        matrix)   cmatrix -C blue -b ;;
-        aquarium) asciiquarium ;;
-        genact)   genact ;;
-        train)    sl ;;
-        random)   intro ${picks[RANDOM % ${#picks} + 1]} ;;
-        list)     echo "banner  quick  matrix  aquarium  genact  train   random" ;;
-        *)        echo "usage: intro [banner|quick|matrix|aquarium|genact|train|random|list]" ;;
-    esac
-}
-
 # mkdir and cd
 function mkcd() {
     mkdir -p "$1" && cd "$1"

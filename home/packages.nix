@@ -5,29 +5,22 @@
     ccache
     cmake
     cmatrix
-    cowsay
     duf
     dust
-    eza
     fastfetch
     figlet
     genact
     gh
-    git
     lldb
     lolcat
-    neovim
     ninja
     rsync
-    sl
     stow
-    tmux
     uv
     wget
     nodejs
     terminaltexteffects
     gnumake
     python3
-    git-lfs
   ];
 }
