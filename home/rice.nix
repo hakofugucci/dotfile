@@ -1,7 +1,11 @@
 { pkgs, config, ... }:
 {
-  xdg.configFile."rice".source =
+  xdg.configFile = {
+    "niri".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfile/rice/niri-dms/niri";
+    "rice".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfile/rice";
+  };
 
   home.packages = [
     pkgs.gum
