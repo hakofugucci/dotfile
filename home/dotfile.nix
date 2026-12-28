@@ -8,36 +8,48 @@ let
   dotfilesDir = "${config.home.homeDirectory}/dotfile";
   platform = if pkgs.stdenv.hostPlatform.isDarwin then "darwin" else "linux";
 
-  unitsOf =
+  mkLink = path: {
+    source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
+  };
+
+  entries = dir: lib.optionals (builtins.pathExists dir) (builtins.attrNames (builtins.readDir dir));
+
+  # old(common/linux/darwin)
+  linkPackage =
     pkg:
     let
       root = ../${pkg};
-      configDir = root + "/.config";
       excluded = [
         ".config"
         "_templates"
         ".DS_Store"
       ];
-      top = builtins.attrNames (builtins.readDir root);
-      inConfig = lib.optionals (builtins.pathExists configDir) (
-        map (n: ".config/${n}") (builtins.attrNames (builtins.readDir configDir))
-      );
+      units =
+        lib.subtractLists excluded (entries root)
+        ++ map (n: ".config/${n}") (entries (root + "/.config"));
     in
-    (lib.subtractLists excluded top) ++ inConfig;
+    lib.genAttrs units (rel: mkLink "${pkg}/${rel}");
 
-  linkPackage =
-    pkg:
-    lib.genAttrs (unitsOf pkg) (rel: {
-      source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${pkg}/${rel}";
-    });
+  # new: config/<group>/<name> -> ~/.config/<name>
+  linkConfig =
+    group:
+    lib.listToAttrs (
+      map (name: {
+        name = ".config/${name}";
+        value = mkLink "config/${group}/${name}";
+      }) (lib.subtractLists [ ".DS_Store" ] (entries (../config + "/${group}")))
+    );
 
-  links = linkPackage "common" // linkPackage platform;
+  links =
+    linkPackage "common"
+    // linkPackage platform
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (linkConfig "nixos");
 in
 {
   options.my.dotfiles.native = lib.mkOption {
     type = lib.types.listOf lib.types.str;
     default = [ ];
-    description = "paths which manage with nix";
+    description = "paths which are managed by Nix";
   };
 
   config = {
@@ -45,7 +57,7 @@ in
     programs.home-manager.enable = true;
     home.file = removeAttrs links config.my.dotfiles.native;
 
-    # 名前の打ち間違いを検出する
+    # check typo
     assertions = map (rel: {
       assertion = links ? ${rel};
       message = "my.dotfiles.native: ${rel} not found";
