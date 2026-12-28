@@ -1,7 +1,11 @@
 { pkgs, config, ... }:
 {
-  xdg.configFile."rice".source =
+  xdg.configFile = {
+    "niri".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfile/rice/niri-dms/niri";
+    "rice".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfile/rice";
+  };
 
   home.packages = [
     pkgs.gum
@@ -19,7 +23,7 @@
           systemd-run --user --scope --quiet --collect --unit=desk-session -- "$@" || true
           systemctl --user stop desk-session.scope 2>/dev/null || true
           systemctl --user stop graphical-session.target || true
-          systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK || true
+          systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK NIRI_COCKET XDG_CURRENT_DESKTOP || true
           sleep 1
         }
 
@@ -45,14 +49,14 @@
       name = "desk-switch";
       runtimeInputs = [ pkgs.util-linux ];
       text = ''
-        target="''${1:?usage: desk-switch <minimal-sway|niri-unix|hypr>}"
+        target="''${1:?usage: desk-switch <minimal-sway|niri-unix|niri-dms|hypr>}"
         echo "$target" > "''${XDG_RUNTIME_DIR:-/tmp}/desk-next"
 
         # shellcheck disable=SC2016
         setsid -f sh -c '
           case "$RICE_PROFILE" in
             minimal-sway) swaymsg "[all] kill"; sleep 2; swaymsg exit ;;
-            niri-*)         niri msg action quit --skip-confirmation ;;
+            niri-*)       niri msg action quit --skip-confirmation ;;
             hypr)         hyprctl dispatch exit ;;
           esac
         '
