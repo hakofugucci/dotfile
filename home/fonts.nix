@@ -10,7 +10,7 @@
   fonts.fontconfig = {
     enable = true;
     defaultFonts = {
-      monospace = [ "UDEV Gothic NF" ];
+      monospace = [ "UDEV Gothic 35NFLG" ];
       sansSerif = [ "Noto Sans CJK JP" ];
       serif = [ "Noto Serif CJK JP" ];
       emoji = [ "Noto Color Emoji" ];
