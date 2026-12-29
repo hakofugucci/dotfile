@@ -1,0 +1,6 @@
+configuration {
+    show-icons: true;
+    font: "UDEV Gothic 35NF 14";
+}
+
+@theme "~/.config/rofi/theme.rasi"
