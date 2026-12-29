@@ -9,7 +9,6 @@
 
   home.packages = [
     pkgs.gum
-    pkgs.fuzzel
     pkgs.xwayland-satellite
 
     (pkgs.writeShellApplication {
