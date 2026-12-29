@@ -24,6 +24,7 @@
           systemctl --user stop graphical-session.target || true
           systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY SWAYSOCK NIRI_SOCKET XDG_CURRENT_DESKTOP || true
           sleep 1
+          pkill -x awww-daemon 2>/dev/null || true
         }
 
         while :; do
@@ -33,12 +34,19 @@
 
           case "$profile" in
             minimal-sway) theme=tokyonight ;;
+            niri-unix)    theme=catppuccin ;;
             *)            theme=tokyonight ;;
           esac
           mkdir -p "$HOME/.local/state"
           ln -sfn "$HOME/dotfile/theme/$theme" "$HOME/.local/state/theme"
-          bash "$HOME/.local/state/theme/gtk.sh" || true
           tmux source-file "$HOME/.local/state/theme/tmux.conf" 2>/dev/null || true
+          saved="$HOME/.local/state/wallpaper-$theme"
+          if [ ! -e "$saved" ] && [ -d "$HOME/dotfile/theme/$theme/wallpapers" ]; then
+            saved="$(find "$HOME/dotfile/theme/$theme/wallpapers" -type f -print -quit || true)"
+          fi
+          if [ -n "$saved" ] && [ -e "$saved" ]; then
+            ln -sfn "$saved" "$HOME/.local/state/wallpaper"
+          fi
 
           case "$profile" in
             minimal-sway) run sway -c "$cfg/sway/config" || true ;;
