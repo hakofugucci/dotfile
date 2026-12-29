@@ -149,7 +149,7 @@ overview {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-at-startup "fcitx5" "-d"
+spawn-at-startup "fcitx5" "-r" "-d"
 spawn-at-startup "dms" "run"
 spawn-sh-at-startup "export XDG_CURRENT_DESKTOP=niri; dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY NIRI_SOCKET XDG_CURRENT_DESKTOP && systemctl --user start rice-session.target"
 
@@ -270,3 +270,4 @@ include optional=true "dms/binds.kdl"
 include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
+include "dms/windowrules.kdl"
