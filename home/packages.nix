@@ -15,13 +15,12 @@
     lolcat
     ninja
     rsync
-    stow
     uv
     wget
     nodejs
     terminaltexteffects
     gnumake
     python3
-    tokyonight-gtk-theme
+    awww
   ];
 }
