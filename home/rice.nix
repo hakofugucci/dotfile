@@ -71,5 +71,31 @@
         '
       '';
     })
+
+
+
+
+    (pkgs.writeShellApplication {
+      name = "wall";
+      runtimeInputs = [ pkgs.gum pkgs.awww pkgs.findutils ];
+      text = ''
+        theme="$(basename "$(readlink "$HOME/.local/state/theme")")"
+        dir="$HOME/dotfile/theme/$theme/wallpapers"
+        pick="$(find "$dir" -maxdepth 1 -type f -printf '%f\n' | sort | gum choose || true)"
+        [ -n "$pick" ] || exit 0
+        full="$dir/$pick"
+        ln -sfn "$full" "$HOME/.local/state/wallpaper-$theme"
+        ln -sfn "$full" "$HOME/.local/state/wallpaper"
+
+        if [ -n "''${SWAYSOCK:-}" ]; then
+          swaymsg "output * bg '$full' fill"
+        else
+          transitions=(fade wipe wave left right top bottom grow center outer)
+          t="''${transitions[RANDOM % ''${#transitions[@]}]}"
+          awww img "$full" --transition-type "$t" --transition-fps 60 --transition-duration 0.7
+        fi
+      '';
+    })
   ];
 }
+
