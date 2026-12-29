@@ -1,7 +1,4 @@
-{ pkgs, config, ... }:
-let
-  style = { tokyonight = "tokyonight_night"; }.${config.my.theme};
-in
+{ pkgs, config, lib, ... }:
 {
   programs = {
     fzf = {
@@ -23,19 +20,19 @@ in
 
     bat = {
       enable = true;
-      themes.${style} = {
+      themes.tokyonight = {
         src = pkgs.vimPlugins.tokyonight-nvim;
-        file = "extras/sublime/${style}.tmTheme";
+        file = "extras/sublime/tokyonight_night.tmTheme";
       };
       config = {
-        theme = style;
         style = "numbers,changes,header";
       };
     };
 
     eza = {
       enable = true;
-      enableZshIntegration = false;
+      theme = "${config.home.homeDirectory}/.local/state/theme/eza.yml";
+
     };
 
     ripgrep = {
@@ -46,7 +43,7 @@ in
     btop = {
       enable = true;
       settings = {
-        color_theme = "tokyonight";
+        color_theme = "${config.home.homeDirectory}/.local/state/theme/btop.theme";
         vim_keys = true;
       };
     };
@@ -77,5 +74,10 @@ in
       };
     };
     starship.enable = true;
+  };
+  home.sessionVariables.LG_CONFIG_FILE = "${config.xdg.configHome}/lazygit/config.yml,${config.home.homeDirectory}/.local/state/theme/lazygit.yml";
+  xdg.configFile."yazi/theme.toml" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    source = config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/.local/state/theme/yazi.toml";
   };
 }

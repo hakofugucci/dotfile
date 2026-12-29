@@ -14,7 +14,7 @@
 
     (pkgs.writeShellApplication {
       name = "desk";
-      runtimeInputs = [ pkgs.gum ];
+      runtimeInputs = [ pkgs.gum pkgs.dconf pkgs.tmux ];
       text = ''
         next="''${XDG_RUNTIME_DIR:-/tmp}/desk-next"
         profile="''${1:-$(gum choose minimal-sway niri-unix niri-dms hypr)}"
@@ -33,11 +33,13 @@
           cfg="$HOME/.config/rice/$profile"
 
           case "$profile" in
-            minimal-sway) theme=catppuccin ;;
+            minimal-sway) theme=tokyonight ;;
             *)            theme=tokyonight ;;
           esac
           mkdir -p "$HOME/.local/state"
           ln -sfn "$HOME/dotfile/theme/$theme" "$HOME/.local/state/theme"
+          bash "$HOME/.local/state/theme/gtk.sh" || true
+          tmux source-file "$HOME/.local/state/theme/tmux.conf" 2>/dev/null || true
 
           case "$profile" in
             minimal-sway) run sway -c "$cfg/sway/config" || true ;;

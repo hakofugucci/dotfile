@@ -22,5 +22,6 @@
     terminaltexteffects
     gnumake
     python3
+    tokyonight-gtk-theme
   ];
 }

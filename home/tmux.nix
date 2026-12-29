@@ -1,6 +1,5 @@
-{ pkgs, config, ... }:
+{ pkgs, ... }:
 let
-  style = { tokyonight = "tokyonight_night"; }.${config.my.theme};
 in
 {
   programs.tmux = {
@@ -15,7 +14,7 @@ in
       {
         plugin = pkgs.tmuxPlugins.prefix-highlight;
         extraConfig = ''
-          source-file ${pkgs.vimPlugins.tokyonight-nvim}/extras/tmux/${style}.tmux
+          source-file -q ~/.local/state/theme/tmux.conf
         '';
       }
     ];

@@ -16,7 +16,10 @@ in
           source ${pkgs.zsh-fast-syntax-highlighting}/share/zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
         ''))
         (lib.mkOrder 1000 ''
-          source ${pkgs.vimPlugins.tokyonight-nvim}/extras/fzf/tokyonight_night.sh
+          [[ -r ~/.local/state/theme/fzf.sh ]] && source ~/.local/state/theme/fzf.sh
+          [[ -r ~/.local/state/theme/zsh.sh ]] && source ~/.local/state/theme/zsh.sh
+          [[ -r ~/.local/state/theme/starship.toml ]] && export STARSHIP_CONFIG=~/.local/state/theme/starship.toml
+          [[ -r ~/.local/state/theme/bat.sh ]] && source ~/.local/state/theme/bat.sh
         '')
       ];
 
@@ -83,7 +86,6 @@ in
 
       autosuggestion = {
         enable = true;
-        highlight = "fg=#565f89";
         strategy = [ "history" "completion" ];
       };
       syntaxHighlighting.enable = !useFsh;

@@ -1,12 +1,10 @@
-{ pkgs, config, ... }:
+{ pkgs, ... }:
 {
   programs.ghostty = {
     enable = true;
     package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.ghostty;
     settings = {
-      theme = {
-        tokyonight = "TokyoNight";
-      }.${config.my.theme};
+      config-file = "?~/.local/state/theme/ghostty";
       font-family = "UDEV Gothic NFLG";
       mouse-hide-while-typing = true;
       window-padding-x = 8;
