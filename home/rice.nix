@@ -61,6 +61,27 @@
         target="''${1:?usage: desk-switch <minimal-sway|niri-unix|niri-dms|hypr>}"
         echo "$target" > "''${XDG_RUNTIME_DIR:-/tmp}/desk-next"
 
+        gtk3="$HOME/.config/gtk-3.0/gtk.css"
+        gtk4="$HOME/.config/gtk-4.0/gtk.css"
+        state_dir="$HOME/.local/state/dms"
+        mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0" "$state_dir"
+
+        if [ "''${RICE_PROFILE:-}" = "niri-dms" ] && [ "$target" != "niri-dms" ]; then
+          if [ -f "$gtk3" ]; then cp "$gtk3" "$state_dir/dms-gtk3.css"; fi
+          if [ -f "$gtk4" ]; then cp "$gtk4" "$state_dir/dms-gtk4.css"; fi
+        fi
+
+        case "$target" in
+          niri-dms)
+            if [ -f "$state_dir/dms-gtk3.css" ]; then cp "$state_dir/dms-gtk3.css" "$gtk3"; fi
+            if [ -f "$state_dir/dms-gtk4.css" ]; then cp "$state_dir/dms-gtk4.css" "$gtk4"; fi
+            ;;
+          *)
+            printf '@import url("file://%s/.local/state/theme/gtk3.css");\n' "$HOME" > "$gtk3"
+            printf '@import url("file://%s/.local/state/theme/gtk4.css");\n' "$HOME" > "$gtk4"
+            ;;
+        esac
+
         # shellcheck disable=SC2016
         setsid -f sh -c '
           case "$RICE_PROFILE" in
