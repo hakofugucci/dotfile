@@ -14,6 +14,8 @@
       confirm-close-surface = false;
       macos-titlebar-style = "hidden";
       font-size = 14;
+      gtk-titlebar =false;
+      window-decoration = false;
     };
   };
 }
