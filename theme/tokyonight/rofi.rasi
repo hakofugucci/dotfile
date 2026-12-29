@@ -1,0 +1,9 @@
+
+* {
+    bg:      #24283b;
+    hv:      #9274ca;
+    primary: #c5c8c6;
+    ug:      #0b2447;
+    kl:      #7aa2f7;
+    black:   #000000;
+}
