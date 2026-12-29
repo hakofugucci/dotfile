@@ -27,5 +27,6 @@
     pavucontrol
     dconf
     gnome-themes-extra
+    awww
   ];
 }

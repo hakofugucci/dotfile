@@ -21,6 +21,5 @@
     terminaltexteffects
     gnumake
     python3
-    awww
   ];
 }
