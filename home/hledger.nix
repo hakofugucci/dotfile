@@ -1,4 +1,3 @@
-# home/hledger.nix など
 { pkgs, ... }:
 let
   hledger-lsp = pkgs.callPackage ../pkgs/hledger-lsp.nix { };
