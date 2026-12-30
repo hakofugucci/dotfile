@@ -57,34 +57,37 @@ sketchybar --add item battery right \
 
 # --- Items on the left ---
 
-# Space indicators
+sketchybar --add event aerospace_workspace_change
+
+# Space indicators (AeroSpace)
 SPACE_SIDS=(1 2 3 4 5 6 7)
 for sid in "${SPACE_SIDS[@]}"; do
-  sketchybar --add space space.$sid left \
+  sketchybar --add item space.$sid left \
+             --subscribe space.$sid aerospace_workspace_change \
              --set space.$sid \
-                     space=$sid \
                      icon=$sid \
                      label.font="sketchybar-app-font:Regular:18.0" \
                      label.padding_right=20 \
                      label.y_offset=-2 \
                      label.color="$COLOR_LAVENDER" \
                      icon.color="$COLOR_LAVENDER" \
-                     click_script="skhd -k 'ctrl - $sid'" \
-                     script="$PLUGIN_DIR/space.sh"
+                     click_script="aerospace workspace $sid" \
+                     script="$PLUGIN_DIR/aerospace.sh $sid"
 done
-
-# window_change イベントを定義(subscribe より前)
-sketchybar --add event window_change
 
 sketchybar --add item space_watcher center \
            --set space_watcher background.drawing=off \
                                  script="$PLUGIN_DIR/space_windows.sh" \
-           --subscribe space_watcher space_windows_change space_change window_change front_app_switched
+           --subscribe space_watcher aerospace_workspace_change front_app_switched
 
-# Front app
+sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$(/run/current-system/sw/bin/aerospace list-workspaces --focused)
+
+sketchybar --add event window_change
+
 sketchybar --add item front_app left \
            --set front_app icon.font="sketchybar-app-font:Regular:18.0" \
                            icon.color="$COLOR_CORNFLOWER" \
                            label.color="$COLOR_CORNFLOWER" \
                            script="$PLUGIN_DIR/front_app.sh" \
            --subscribe front_app front_app_switched
+

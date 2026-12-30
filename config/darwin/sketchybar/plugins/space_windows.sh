@@ -6,15 +6,10 @@ if [ -e "$LOCK" ] && [ $(( $(date +%s) - $(stat -f %m "$LOCK") )) -lt 1 ]; then
   exit 0
 fi
 touch "$LOCK"
-sleep 0.2   # アニメーション完了待ち
-
-windows=$(yabai -m query --windows 2>/dev/null)
-[ -z "$windows" ] && { rm -f "$LOCK"; exit 0; }
 
 args=()
 for sid in 1 2 3 4 5 6 7; do
-  apps=$(echo "$windows" | jq -r --argjson s "$sid" \
-    '[.[] | select(.space == $s and ."is-minimized" == false and ."is-hidden" == false) | .app] | unique | .[]')
+  apps=$(/run/current-system/sw/bin/aerospace list-windows --workspace "$sid" --format '%{app-name}' 2>/dev/null | sort -u)
   icons=""
   while IFS= read -r app; do
     [ -z "$app" ] && continue
