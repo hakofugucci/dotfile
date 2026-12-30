@@ -7,7 +7,6 @@
     cmatrix
     duf
     dust
-    fastfetch
     figlet
     genact
     lldb

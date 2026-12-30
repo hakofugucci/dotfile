@@ -8,5 +8,6 @@
     ./nvim.nix
     ./ghostty.nix
     ./tmux.nix
+    ./fastfetch.nix
   ];
 }
