@@ -17,4 +17,11 @@
     noto-fonts-cjk-serif
 
   ];
+
+  programs.nh = {
+    enable = true;
+    flake = "/Users/hakof/dotfile";
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 7d --keep 5";
+  };
 }
