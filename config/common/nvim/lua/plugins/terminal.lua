@@ -17,6 +17,8 @@ require('toggleterm').setup({
   end,
 })
 
+vim.keymap.set({ 'n', 't' }, '<C-¥>', [[<Cmd>ToggleTerm<CR>]], { desc = 'Toggle terminal' })
+
 vim.api.nvim_create_autocmd('TermOpen', {
   pattern = 'term://*toggleterm#*',
   callback = function(ev)
