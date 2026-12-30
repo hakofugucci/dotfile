@@ -72,5 +72,20 @@
           }
         ];
       };
+      nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/vm/configuration.nix
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = false;
+            home-manager.users.hakof = {
+              imports = nixosHome;
+            };
+          }
+        ];
+      };
     };
 }
