@@ -1,3 +1,4 @@
+{ pkgs, ...}:
 {
   programs.git = {
     enable = true;
@@ -21,5 +22,18 @@
       };
       "branch \"main\"".mergeOptions = "--no-ff";
     };
+  };
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+    settings = {
+      git_protocol = "ssh";
+      prompt = "enabled";
+      editor = "nvim";
+    };
+    extensions = with pkgs; [
+      gh-dash
+      gh-notify
+    ];
   };
 }

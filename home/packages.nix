@@ -10,7 +10,6 @@
     fastfetch
     figlet
     genact
-    gh
     lldb
     lolcat
     ninja
