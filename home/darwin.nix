@@ -1,11 +1,12 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
-  imports = [
-    ./darwin.nix
-  ];
+  imports = [ ./default.nix ];
   home.username = "hakof";
   home.homeDirectory = "/Users/hakof";
-
+  home.stateVersion = "26.05";
+  home.file.".local/state/theme".source =
+    config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/dotfile/theme/tokyonight";
   home.packages = with pkgs; [
     macism
     sketchybar-app-font
