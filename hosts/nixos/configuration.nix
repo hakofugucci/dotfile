@@ -7,6 +7,7 @@
     ./hardware-configuration.nix 
     ./nvidia.nix
     ./login.nix
+    ./boot.nix
     ../../modules/nixos/default.nix
     ];
   services.fstrim.enable = true;
