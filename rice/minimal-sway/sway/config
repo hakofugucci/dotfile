@@ -4,8 +4,8 @@ set $down j
 set $up k
 set $right l
 set $term ghostty
-set $rice /home/hakof/.config/rice/minimal-sway
-set $menu fuzzel --config=/home/hakof/.local/state/theme/fuzzel.ini
+set $rice $HOME/.config/rice/minimal-sway
+set $menu fuzzel --config=$HOME/.local/state/theme/fuzzel.ini
 
 # class                 border  background text    indicator child_border
 client.focused          #7aa2f7 #292e42    #c0caf5 #bb9af7   #7aa2f7
