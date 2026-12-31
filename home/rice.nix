@@ -107,12 +107,10 @@
       name = "wall";
       runtimeInputs = [ pkgs.gum pkgs.awww pkgs.findutils ];
       text = ''
-        theme="$(basename "$(readlink "$HOME/.local/state/theme")")"
-        dir="$HOME/dotfile/theme/$theme/wallpapers"
+        dir="$HOME/dotfile/theme/wallpapers"
         pick="$(find "$dir" -maxdepth 1 -type f -printf '%f\n' | sort | gum choose || true)"
         [ -n "$pick" ] || exit 0
         full="$dir/$pick"
-        ln -sfn "$full" "$HOME/.local/state/wallpaper-$theme"
         ln -sfn "$full" "$HOME/.local/state/wallpaper"
 
         if [ -n "''${SWAYSOCK:-}" ]; then
