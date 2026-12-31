@@ -3,7 +3,7 @@
 **/*.pem
 **/data.json
 **/doc/tags
-*.backup
+*.backup*
 result
 common/.config/emacs/auto-save-list/
 common/.config/emacs/history
@@ -11,3 +11,4 @@ common/.config/emacs/bookmarks.eld
 
 common/.config/emacs/places.eld
 common/.config/emacs/recentf.eld
+tapes/hypr/rescued/
