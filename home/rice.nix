@@ -16,7 +16,7 @@
       runtimeInputs = [ pkgs.gum pkgs.dconf pkgs.tmux ];
       text = ''
         next="''${XDG_RUNTIME_DIR:-/tmp}/desk-next"
-        profile="''${1:-$(gum choose minimal-sway niri-unix niri-dms hypr)}"
+        profile="''${1:-$(gum choose minimal-sway niri-unix niri-dms)}"
 
         run() {
           systemd-run --user --scope --quiet --collect --unit=desk-session -- "$@" || true
@@ -51,7 +51,6 @@
           case "$profile" in
             minimal-sway) run sway -c "$cfg/sway/config" || true ;;
             niri-*)         run niri --config "$cfg/niri/config.kdl" || true ;;
-            hypr)         run Hyprland -c "$cfg/hypr/hyprland.conf" || true ;;
             *) echo "unknown profile: $profile" >&2; exit 1 ;;
           esac
 
@@ -65,7 +64,7 @@
       name = "desk-switch";
       runtimeInputs = [ pkgs.util-linux ];
       text = ''
-        target="''${1:?usage: desk-switch <minimal-sway|niri-unix|niri-dms|hypr>}"
+        target="''${1:?usage: desk-switch <minimal-sway|niri-unix|niri-dms>}"
         echo "$target" > "''${XDG_RUNTIME_DIR:-/tmp}/desk-next"
 
         gtk3="$HOME/.config/gtk-3.0/gtk.css"
@@ -94,7 +93,6 @@
           case "$RICE_PROFILE" in
             minimal-sway) swaymsg "[all] kill"; sleep 2; swaymsg exit ;;
             niri-*)       niri msg action quit --skip-confirmation ;;
-            hypr)         hyprctl dispatch exit ;;
           esac
         '
       '';
