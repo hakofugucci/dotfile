@@ -7,7 +7,7 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/hakof/dotfile";
+    flake = "/srv/shared/dotfile";
     clean = {
       enable = true;
       extraArgs = "--keep-since 7d --keep 5";

@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   services.mako = {
     enable = false;
@@ -33,7 +34,7 @@
       };
     };
     style = ''
-      @import url("file:///home/hakof/.local/state/theme/gtk4.css");
+      @import url("file://${config.home.homeDirectory}/.local/state/theme/gtk4.css");
 
       * {
         font-family: "UDEV Gothic 35NF";

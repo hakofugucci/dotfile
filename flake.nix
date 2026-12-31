@@ -35,7 +35,11 @@
       darwinHome = [ ./home/darwin.nix ];
       nixosHome = [
       inputs.nix-index-database.homeModules.nix-index
-      ./home/nixos.nix
+      ./home/profiles/unix.nix
+      ];
+      hyprHome = [
+      inputs.nix-index-database.homeModules.nix-index
+      ./home/profiles/hypr.nix
       ];
     in
     {
@@ -83,6 +87,9 @@
             home-manager.useUserPackages = false;
             home-manager.users.hakof = {
               imports = nixosHome;
+            };
+            home-manager.users.hypr = {
+              imports = hyprHome;
             };
           }
         ];

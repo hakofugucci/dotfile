@@ -1,13 +1,15 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
-  users.users.hakof = {
+  users.groups.shared = { };
+  users.users = lib.genAttrs [ "hakof" "hypr" ] (_: {
     isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-      "video"
-    ];
+    extraGroups = [ "wheel" "networkmanager" "video" "shared" ];
     shell = pkgs.zsh;
-  };
+  });  systemd.tmpfiles.rules = [
+    "d /srv/shared 2770 root shared -"
+    "a+ /srv/shared - - - - default:group:shared:rwx"
+  ];
+  programs.git.enable = true;
+  programs.git.config.safe.directory = [ "/srv/shared/dotfile" ];
   programs.zsh.enable = true;
 }
