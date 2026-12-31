@@ -31,7 +31,6 @@ workspace 7 output DP-3
 # exec_always sh -c 'sleep 0.3 && awww img "$HOME/.local/state/wallpaper" --transition-type fade'
 output * bg ~/.local/state/wallpaper fill
 exec fcitx5 -r -d
-exec mako
 include /etc/sway/config.d/*
 include $rice/sway/key.conf
 exec dbus-update-activation-environment --systemd \
