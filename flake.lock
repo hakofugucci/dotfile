@@ -159,7 +159,9 @@
         "lanzaboote": "lanzaboote",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "tapes": "tapes",
+        "tapes-deck": "tapes-deck"
       }
     },
     "rust-overlay": {
@@ -180,6 +182,49 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "tapes": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798547684,
+        "narHash": "sha256-gBG7oGcYtB2yz/I/Kp0VBvFoDIwiV6cP8eW0gUQxvVo=",
+        "owner": "futurekismo-oss",
+        "repo": "tapes",
+        "rev": "e9a3f744e2e9f543397d0a1df5e3c38bf6bd9b53",
+        "type": "github"
+      },
+      "original": {
+        "owner": "futurekismo-oss",
+        "repo": "tapes",
+        "type": "github"
+      }
+    },
+    "tapes-deck": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "tapes": [
+          "tapes"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798547040,
+        "narHash": "sha256-bH6cUN+fOllpYCc1MKxuPwKggkLBPPykvGsfe2HNHyY=",
+        "owner": "LilaccFlowerr",
+        "repo": "tapes-deck",
+        "rev": "340b167bdbf0cef905b6315c769c9cecf55b95de",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LilaccFlowerr",
+        "repo": "tapes-deck",
         "type": "github"
       }
     }

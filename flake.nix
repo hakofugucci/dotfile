@@ -21,6 +21,15 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tapes = {
+      url = "github:futurekismo-oss/tapes";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    tapes-deck = {
+      url = "github:LilaccFlowerr/tapes-deck";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.tapes.follows = "tapes";
+    };
   };
 
   outputs =
