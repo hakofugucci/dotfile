@@ -20,11 +20,11 @@
 
     // ---------- 配置 ----------
     // 右の並び順は style.css の角丸設定(network=左端 / clock=右端)と対応
-    "modules-left": ["sway/workspaces", "sway/window"],
+    "modules-left": ["niri/workspaces", "niri/window"],
     "modules-right": ["network", "disk", "memory", "cpu", "pulseaudio", "clock"],
 
     // ---------- 左: ワークスペース ----------
-    "sway/workspaces": {
+    "niri/workspaces": {
         "disable-scroll": true,
 
         // 常設WS: 1-2 は HDMI-A-1、3-7 は DP-3
@@ -82,7 +82,7 @@
     },
 
     // ---------- 左: アクティブウィンドウ ----------
-    "sway/window": {
+    "niri/window": {
         "format": "{app_id}",
         "max-length": 24,
         "min-length": 14,
