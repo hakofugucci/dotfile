@@ -41,8 +41,8 @@
           ln -sfn "$HOME/dotfile/theme/$theme" "$HOME/.local/state/theme"
           tmux source-file "$HOME/.local/state/theme/tmux.conf" 2>/dev/null || true
           saved="$HOME/.local/state/wallpaper-$theme"
-          if [ ! -e "$saved" ] && [ -d "$HOME/dotfile/theme/$theme/wallpapers" ]; then
-            saved="$(find "$HOME/dotfile/theme/$theme/wallpapers" -type f -print -quit || true)"
+          if [ ! -e "$saved" ] && [ -d "$HOME/dotfile/theme/wallpapers" ]; then
+            saved="$(find "$HOME/dotfile/theme/wallpapers" -type f -print -quit || true)"
           fi
           if [ -n "$saved" ] && [ -e "$saved" ]; then
             ln -sfn "$saved" "$HOME/.local/state/wallpaper"
