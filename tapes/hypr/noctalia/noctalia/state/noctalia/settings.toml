@@ -71,5 +71,17 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-3" ]
 [theme]
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
-source = "builtin"
+source = "wallpaper"
 wallpaper_scheme = "m3-content"
+
+[wallpaper.default]
+path = "/home/hypr/Pictures/Wallpapers/crane.png"
+
+[wallpaper.last]
+path = "/home/hypr/Pictures/Wallpapers/crane.png"
+
+[wallpaper.monitors.DP-3]
+path = "/home/hypr/Pictures/Wallpapers/crane.png"
+
+[wallpaper.monitors.HDMI-A-1]
+path = "/home/hypr/Pictures/Wallpapers/crane.png"
