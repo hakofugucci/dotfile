@@ -392,3 +392,12 @@ hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind("SUPER + T", hl.dsp.layout("togglesplit"))
 hl.bind("SUPER + G", hl.dsp.group.toggle())
 hl.bind("SUPER + Tab", hl.dsp.group.next())
+
+-- change shell
+for i, name in ipairs({ "dms", "caelestia", "noctalia" }) do
+  hl.bind("SUPER + ALT + " .. i, hl.dsp.exec_cmd("tapes insert " .. name .. " --yes"))
+end
+hl.bind("SUPER + SHIFT + Space", hl.dsp.exec_cmd("tapes-deck", { float = true, center = true }))
+
+-- changing background
+hl.config({ misc = { force_default_wallpaper = 0, disable_hyprland_logo = true } })
