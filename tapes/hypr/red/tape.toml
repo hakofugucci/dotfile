@@ -1,6 +1,0 @@
-[tape]
-name = "red"
-
-[hooks]
-insert = ["qs kill -p $TAPE_DIR/quickshell || true", "hyprctl reload", "qs -p $TAPE_DIR/quickshell -d"]
-eject = ["qs kill -p $TAPE_DIR/quickshell || true", "hyprctl reload"]
