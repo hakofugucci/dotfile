@@ -1,0 +1,6 @@
+[tape]
+name = "dms"
+
+[hooks]
+insert = ["dms kill || true", "hyprctl reload", "dms run -d"]
+eject = ["dms kill || true", "hyprctl reload"]
