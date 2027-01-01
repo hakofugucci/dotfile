@@ -455,6 +455,5 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
-    Mod+Ctrl+Shift+D hotkey-overlay-title="Switch desktop: niri-dms" { spawn "desk-switch" "niri-dms"; }
     Mod+Ctrl+Shift+M hotkey-overlay-title="Switch desktop: minimal-sway" { spawn "desk-switch" "minimal-sway"; }
 }

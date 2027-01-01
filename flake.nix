@@ -46,9 +46,9 @@
       inputs.nix-index-database.homeModules.nix-index
       ./home/profiles/unix.nix
       ];
-      hyprHome = [
+      quickshellHome = [
       inputs.nix-index-database.homeModules.nix-index
-      ./home/profiles/hypr.nix
+      ./home/profiles/quickshell.nix
       ];
     in
     {
@@ -83,8 +83,12 @@
               imports = nixosHome;
             };
             home-manager.users.hypr = {
-              imports = hyprHome;
+              imports = quickshellHome;
             };
+            home-manager.users.niri = {
+              imports = quickshellHome;
+            };
+
           }
         ];
       };
@@ -101,7 +105,10 @@
               imports = nixosHome;
             };
             home-manager.users.hypr = {
-              imports = hyprHome;
+              imports = quickshellHome;
+            };
+            home-manager.users.niri = {
+              imports = quickshellHome;
             };
           }
         ];
