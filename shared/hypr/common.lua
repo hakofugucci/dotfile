@@ -292,7 +292,7 @@ hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
-    hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + CTRL + " .. key,      hl.dsp.window.move({ workspace = i }))
 end
 
 -- Example special workspace (scratchpad)
@@ -379,3 +379,16 @@ end
 hl.on("hyprland.start", function()
   hl.exec_cmd("fcitx5 -r -d")
 end)
+
+hl.monitor({ output = "DP-3",     mode = "2560x1440@165", position = "1920x-260", scale = 1 })
+hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@60",  position = "0x0",       scale = 1 })
+
+for key, d in pairs({ H = "l", J = "d", K = "u", L = "r" }) do
+  hl.bind("SUPER + SHIFT + " .. key, hl.dsp.focus({ monitor = d }))
+  hl.bind("SUPER + SHIFT + CTRL + " .. key, hl.dsp.window.move({ monitor = d }))
+end
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind("SUPER + T", hl.dsp.layout("togglesplit"))
+hl.bind("SUPER + G", hl.dsp.group.toggle())
+hl.bind("SUPER + Tab", hl.dsp.group.next())
