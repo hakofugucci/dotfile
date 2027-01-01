@@ -12,3 +12,5 @@ common/.config/emacs/bookmarks.eld
 common/.config/emacs/places.eld
 common/.config/emacs/recentf.eld
 tapes/hypr/rescued/
+tapes/hypr/noctalia/noctalia/state/noctalia/*
+!tapes/hypr/noctalia/noctalia/state/noctalia/settings.toml

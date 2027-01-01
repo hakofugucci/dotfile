@@ -1,0 +1,6 @@
+[tape]
+name = "caelestia"
+
+[hooks]
+insert = ["caelestia-shell kill || true", "hyprctl reload", "env QS_ICON_THEME=Papirus-Dark caelestia-shell -d"]
+eject = ["caelestia-shell kill || true", "hyprctl reload"]

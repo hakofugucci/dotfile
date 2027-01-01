@@ -1,0 +1,5 @@
+dofile(os.getenv("HOME") .. "/dotfile/shared/hypr/common.lua")
+hl.on("hyprland.start", function() hl.exec_cmd("env QS_ICON_THEME=Papirus-Dark caelestia-shell -d") end)
+hl.bind("SUPER + SPACE", hl.dsp.global("caelestia:launcher"))
+hl.bind("SUPER + A", hl.dsp.global("caelestia:dashboard"))
+hl.bind("SUPER + X", hl.dsp.global("caelestia:session"))

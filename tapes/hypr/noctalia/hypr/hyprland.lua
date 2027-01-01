@@ -1,0 +1,7 @@
+dofile(os.getenv("HOME") .. "/dotfile/shared/hypr/common.lua")
+hl.on("hyprland.start", function()
+  hl.exec_cmd("env NOCTALIA_STATE_HOME=" .. os.getenv("HOME") .. "/.tapes/noctalia/noctalia/state noctalia -d")
+end)
+hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+hl.bind("SUPER + A", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))
+hl.bind("SUPER + X", hl.dsp.exec_cmd("noctalia msg panel-toggle session"))

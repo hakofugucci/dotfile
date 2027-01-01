@@ -1,0 +1,6 @@
+[tape]
+name = "noctalia"
+
+[hooks]
+insert = ["pkill -f '^([^ ]*/)?[.]?noctalia(-wrapped)?( |$)' || true", "hyprctl reload", "NOCTALIA_STATE_HOME=$TAPE_DIR/noctalia/state noctalia -d"]
+eject = ["pkill -f '^([^ ]*/)?[.]?noctalia(-wrapped)?( |$)' || true", "hyprctl reload"]
