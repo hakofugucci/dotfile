@@ -1,0 +1,6 @@
+[tape]
+name = "dms"
+
+[hooks]
+insert = ["dms kill || true", "niri msg action load-config-file || true", "dms run -d"]
+eject = ["dms kill || true", "niri msg action load-config-file || true"]
