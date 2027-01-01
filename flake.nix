@@ -82,6 +82,9 @@
             home-manager.users.hakof = {
               imports = nixosHome;
             };
+            home-manager.users.hypr = {
+              imports = hyprHome;
+            };
           }
         ];
       };
