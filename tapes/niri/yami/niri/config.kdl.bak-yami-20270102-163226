@@ -1,0 +1,5 @@
+spawn-at-startup "fcitx5" "-r" "-d"
+binds {
+    Mod+Return { spawn "ghostty"; }
+    Mod+Q { close-window; }
+}

@@ -1,0 +1,14 @@
+// yami: written by yami-shell at every start and when its settings change, do not edit.
+// Your niri config.kdl includes this file; what you write there after the include wins.
+// The parts are switched in yami's settings → system → niri.
+include optional=true "base.kdl"
+include optional=true "colors.kdl"
+include optional=true "cursor.kdl"
+include optional=true "rules.kdl"
+include optional=true "binds.kdl"
+include optional=true "outputs.kdl"
+
+// the shell (a second copy exits by itself) and the clipboard history
+spawn-sh-at-startup "PATH=\"$HOME/.local/bin:$PATH\"; n=0; until yami-shell; do n=$((n+1)); [ $n -ge 10 ] && break; sleep 1; done"
+spawn-sh-at-startup "wl-paste --type text --watch sh -c 'wl-paste --list-types 2>/dev/null | grep -qx x-kde-passwordManagerHint || cliphist store'"
+spawn-sh-at-startup "wl-paste --type image --watch cliphist store"

@@ -30,6 +30,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.tapes.follows = "tapes";
     };
+    yami = {
+      url = "github:Trendorin/yami/v4.0.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

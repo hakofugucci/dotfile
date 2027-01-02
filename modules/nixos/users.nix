@@ -7,6 +7,7 @@
     shell = pkgs.zsh;
   });  systemd.tmpfiles.rules = [
     "d /srv/shared 2770 root shared -"
+    "d /srv/shared/music 2770 root shared -"
     "a+ /srv/shared - - - - default:group:shared:rwx"
     "A+ /srv/shared/dotfile - - - - group:shared:rwX"
   ];

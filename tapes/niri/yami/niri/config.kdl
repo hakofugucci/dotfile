@@ -1,0 +1,10 @@
+// yami: its niri look, keys, window rules, colours and screens (~/.config/yami/niri).
+// What you write below wins. `yami niri disconnect` takes these lines out.
+include optional=true "~/.config/yami/niri/yami.kdl"
+
+spawn-at-startup "fcitx5" "-r" "-d"
+binds {
+    Mod+Return { spawn "ghostty"; }
+    Mod+Q { close-window; }
+}
+include "/home/niri/dotfile/shared/niri/common.kdl"

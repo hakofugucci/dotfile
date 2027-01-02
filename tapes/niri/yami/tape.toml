@@ -1,0 +1,6 @@
+[tape]
+name = "yami"
+
+[hooks]
+insert = ["niri msg action load-config-file || true", "niri msg action spawn -- yami-shell"]
+eject = ["yami msg quit || true", "niri msg action load-config-file || true"]
