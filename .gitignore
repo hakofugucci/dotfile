@@ -15,3 +15,10 @@ tapes/hypr/rescued/
 tapes/hypr/noctalia/noctalia/state/noctalia/*
 !tapes/hypr/noctalia/noctalia/state/noctalia/settings.toml
 tapes/niri/rescued/
+tapes/niri/yami/yami/*
+!tapes/niri/yami/yami/shell.json
+*.bak*
+tapes/*/dms/dms/.changelog-*
+tapes/*/dms/dms/.firstlaunch
+tapes/*/dms/dms/firefox.css
+tapes/hypr/caelestia/hypr/scheme/

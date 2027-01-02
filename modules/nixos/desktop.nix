@@ -20,6 +20,7 @@
 
   programs.niri.enable = true;
   programs.hyprland.enable = true;
+  programs.mango.enable = true;
 
   programs.dux-shell = {
     enable = true;
